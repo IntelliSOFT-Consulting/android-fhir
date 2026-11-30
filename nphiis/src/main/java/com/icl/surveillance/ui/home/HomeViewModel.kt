@@ -45,7 +45,7 @@ class HomeViewModel(application: Application, private val state: SavedStateHandl
         return Diseases.values().filter { it.count == ADAM_STAGE && it !in HIDDEN }.toList()
     }
 
-    /** Tools of the EOC module (home tile [Layout.EOC]); none yet, the tile shows "coming soon". */
+    /** Tools of the EOC module (home tile [Layout.EOC]). */
     fun getEocList(): List<Diseases> {
         return Diseases.values().filter { it.count == EOC_STAGE }.toList()
     }
@@ -103,6 +103,12 @@ class HomeViewModel(application: Application, private val state: SavedStateHandl
         FVD_ALERT(
             R.drawable.searching,
             R.string.fvd_alert, HomeViewModel.ADAM_STAGE, 80
+        ),
+
+        // Emergency Operations Centre: Watch Log Tool (PHEOC call log).
+        WATCH_LOG(
+            R.drawable.searching,
+            R.string.watch_log, HomeViewModel.EOC_STAGE, 81
         ),
 
         // Mass

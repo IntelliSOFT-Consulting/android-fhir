@@ -33,10 +33,13 @@ object CaseTypes {
     /** Outbreak Response: Alert Management (FVD Alert Notification Form). The stored name is unchanged. */
     const val FVD_ALERT = "FVD Alert Notification"
 
+    /** EOC: Watch Log Tool, the PHEOC call log (PHEOC-SOP-CALL-001). */
+    const val WATCH_LOG = "Watch Log"
+
     /** Modules whose submissions create a case (Patient + Encounter) and appear in case lists. */
     val CASE_LISTED = listOf(
         MEASLES, AFP, VL, VHF, MOH_505, MPOX_INFORMATION, RCCE_COMMUNITY, RCCE_COUNTY, ALERT_LOG,
-        EVD_SNAPSHOT, FVD_ALERT,
+        EVD_SNAPSHOT, FVD_ALERT, WATCH_LOG,
     )
 }
 
@@ -72,6 +75,7 @@ object CaseSlugs {
     const val ALERT_LOG = "alert-rumor-log"
     const val EVD_SNAPSHOT = "evd-daily-snapshot"
     const val FVD_ALERT = "fvd-alert-notification"
+    const val WATCH_LOG = "watch-log"
 
     /** List-screen key covering both RCCE forms. */
     const val RCCE = "rcce"
@@ -571,6 +575,29 @@ object FormFields {
 
         /** The answers the alert list row shows. */
         val LIST_CODES = listOf(NOTIFICATION_DATE, NATURE, CONCLUSION)
+    }
+
+    /** Watch Log Tool (eoc-watch-log.json, version 1): one PHEOC call, PHEOC-SOP-CALL-001. */
+    object WatchLog {
+        const val FORM = "eoc-watch-log.json"
+        const val SERIAL = "wl-serial"
+        const val DATE = "wl-date"
+        const val TIME = "wl-time"
+        const val OFFICER = "wl-officer"
+        const val CALL_TYPE = "wl-call-type"
+        const val SIGNAL = "wl-signal"
+        const val CALLER_NAME_STATUS = "wl-caller-name-status"
+        const val CALLER_NAME = "wl-caller-name"
+        const val PHONE = "wl-phone"
+        const val PRIORITY = "wl-priority"
+        const val ACTION_TAKEN = "wl-action-taken"
+        const val ESCALATED_AT = "wl-escalated-at"
+        const val STATUS = "wl-status"
+        const val FOLLOW_UP_OWNER = "wl-follow-up-owner"
+        const val FOLLOW_UP = "wl-follow-up"
+
+        /** The answers the list row shows. */
+        val LIST_CODES = listOf(SERIAL, DATE, CALL_TYPE, SIGNAL, PRIORITY, STATUS)
     }
 
     /** EVD daily snapshot (evd-daily-snapshot.json): one sub-county's counts for the last 24 hours. */

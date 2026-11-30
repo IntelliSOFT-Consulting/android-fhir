@@ -62,6 +62,7 @@ class EditChecklistActivity : AppCompatActivity() {
             "vhf-contact.json" -> "Edit VHF Contact"
             "alert-rumor-log.json", "alert-rumor-log-backup.json" -> "Edit Alert"
             "fvd-alert-notification.json" -> "Edit Alert Notification"
+            "eoc-watch-log.json" -> "Update Call"
             "evd-daily-snapshot.json" -> "Edit EVD Daily Snapshot"
             "vhf-contact-monitoring.json" -> "Edit Contact Monitoring"
             "rumor-tracking-case.json" -> "Edit Rumor Report"

@@ -1110,6 +1110,18 @@ class PatientListViewModel(
                                 )
                             }
 
+                            CaseSlugs.WATCH_LOG -> {
+                                // The row shows the call's serial, type and priority, and its status.
+                                val priority = com.icl.surveillance.fhir.forms.WatchLogs.priorityOf(
+                                    obs.valueOf(FormFields.WatchLog.SIGNAL), obs.valueOf(FormFields.WatchLog.PRIORITY),
+                                )
+                                data = data.copy(
+                                    labResults = listOf(obs.valueOf(FormFields.WatchLog.CALL_TYPE), priority)
+                                        .filter { it.isNotBlank() }.joinToString(" · "),
+                                    status = obs.valueOf(FormFields.WatchLog.STATUS),
+                                )
+                            }
+
                             CaseSlugs.FVD_ALERT -> {
                                 // The row shows the nature of the alert and the verification conclusion.
                                 data = data.copy(
@@ -1195,6 +1207,7 @@ class PatientListViewModel(
                                 when (nameQuery) {
                                     CaseSlugs.ALERT_LOG -> obs.valueOf(FormFields.AlertLog.DATE).take(10)
                                     CaseSlugs.FVD_ALERT -> obs.valueOf(FormFields.FvdAlert.NOTIFICATION_DATE).take(10)
+                                    CaseSlugs.WATCH_LOG -> obs.valueOf(FormFields.WatchLog.DATE).take(10)
                                     // Snapshots list by their reporting date.
                                     CaseSlugs.EVD_SNAPSHOT -> obs.valueOf(FormFields.EvdSnapshot.REPORTING_DATE).take(10)
                                     else -> onset
@@ -1207,6 +1220,10 @@ class PatientListViewModel(
                             supervisorName = supervisorName,
                             sourceTag = "$tag"
                         )
+                        // A call is numbered by its Watch Log serial, assigned on the device.
+                        if (nameQuery == CaseSlugs.WATCH_LOG) {
+                            data = data.copy(epid = obs.valueOf(FormFields.WatchLog.SERIAL).ifBlank { epid })
+                        }
                         built += data
                         data
                     } else {
@@ -1227,6 +1244,8 @@ class PatientListViewModel(
 //
 //                    }
                     .sortedByDescending { it.lastUpdated }
+                    // Watch Log: open calls first, for the supervisor's end-of-shift review.
+                    .let { rows -> if (nameQuery == CaseSlugs.WATCH_LOG) rows.sortedBy { !it.status.startsWith("Open") } else rows }
             }
         }
     }
@@ -1973,7 +1992,7 @@ class PatientListViewModel(
             FormFields.AlertLog.CLASSIFICATION,
             FormFields.Vhf.CASE_TYPE, // VHF: Suspected Cases vs Contact List
             FormFields.Vhf.CONTACT_DATE, // Contact List: date of last contact
-        ) + FormFields.EvdSnapshot.LIST_CODES + FormFields.FvdAlert.LIST_CODES + VhfContactTracker.CASE_ANSWER_CODES).distinct()
+        ) + FormFields.EvdSnapshot.LIST_CODES + FormFields.FvdAlert.LIST_CODES + FormFields.WatchLog.LIST_CODES + VhfContactTracker.CASE_ANSWER_CODES).distinct()
         private const val PATIENT_LOAD_CHUNK = 200
         private const val RUMOR_PAGE_SIZE = 200
 

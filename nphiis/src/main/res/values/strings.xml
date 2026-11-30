@@ -84,6 +84,7 @@
     <string name="alert_log">Alert Triage</string>
     <string name="eoc">Emergency Operations Centre (EOC)</string>
     <string name="fvd_alert">Alert Management</string>
+    <string name="watch_log">Watch Log Tool</string>
     <string name="evd_snapshot">EVD Daily Snapshot</string>
     <string name="no_itd_laboratory_results_available">No ITD Lab Information available</string>
     <string name="title_activity_landing">LandingActivity</string>

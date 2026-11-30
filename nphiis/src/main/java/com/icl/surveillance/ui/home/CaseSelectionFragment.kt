@@ -261,6 +261,22 @@ class CaseSelectionFragment : Fragment() {
         }
     }
 
+    /**
+     * Starting answers of a new Watch Log call: the next serial number, the date and time now, and
+     * the signed-in user as the officer receiving the call.
+     */
+    private fun watchLogPrefill(): Map<String, String> {
+        val now = java.time.LocalDateTime.now()
+        return buildMap {
+            put(FormFields.WatchLog.SERIAL, com.icl.surveillance.fhir.forms.WatchLogs.nextSerial(requireContext(), now.toLocalDate()))
+            put(FormFields.WatchLog.DATE, now.toLocalDate().toString())
+            put(FormFields.WatchLog.TIME, now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")))
+            FormatterClass().getSharedPref("fullNames", requireContext())
+                ?.trim()?.takeIf { it.isNotBlank() && !it.equals("null", ignoreCase = true) && it != "N/A" }
+                ?.let { put(FormFields.WatchLog.OFFICER, it) }
+        }
+    }
+
     /** Sets up the RecyclerView with the case options. */
     private fun setupRecyclerView() {
         val titleName = FormatterClass().getSharedPref("grandTitle", requireContext())
@@ -273,6 +289,7 @@ class CaseSelectionFragment : Fragment() {
                 getString(R.string.trainings) -> "VHF Training"
                 getString(R.string.alert_log) -> ALERT_LOG_TITLE
                 getString(R.string.fvd_alert) -> FVD_ALERT_TITLE
+                getString(R.string.watch_log) -> WATCH_LOG_TITLE
                 getString(R.string.evd_snapshot) -> EVD_SNAPSHOT_TITLE
                 "Social Listening and Rumor Tracking Tool" -> "SLR"
                 "RCCE Tools" -> "RCCE"
@@ -287,6 +304,7 @@ class CaseSelectionFragment : Fragment() {
                 "Mpox Register" -> "Add New Mpox Register"
                 ALERT_LOG_TITLE -> ADD_ALERT
                 FVD_ALERT_TITLE -> ADD_FVD_ALERT
+                WATCH_LOG_TITLE -> ADD_WATCH_LOG
                 EVD_SNAPSHOT_TITLE -> ADD_EVD_SNAPSHOT
                 "VHF" -> VHF_ADD
                 else -> "Add New $title Case"
@@ -298,6 +316,7 @@ class CaseSelectionFragment : Fragment() {
                 "Mpox Register" -> "Mpox Register List"
                 ALERT_LOG_TITLE -> ALERT_LOG_LIST
                 FVD_ALERT_TITLE -> FVD_ALERT_LIST
+                WATCH_LOG_TITLE -> WATCH_LOG_LIST
                 EVD_SNAPSHOT_TITLE -> EVD_SNAPSHOT_LIST
                 "VHF" -> VHF_LIST
                 else -> "$title Case List"
@@ -685,6 +704,31 @@ class CaseSelectionFragment : Fragment() {
                         startActivity(Intent(requireContext(), CaseListingActivity::class.java))
                     }
 
+                    ADD_WATCH_LOG -> {
+                        val form = FormFields.WatchLog.FORM
+                        FormatterClass().saveSharedPref("currentCase", CaseTypes.WATCH_LOG, requireContext())
+                        FormatterClass().saveSharedPref("AddParentTitle", getString(R.string.watch_log), requireContext())
+                        FormatterClass().saveSharedPref("questionnaire", form, requireContext())
+                        if (!checkIfUserIsAllowedToAction()) {
+                            showPermissionErrorDialog(requireContext())
+                            return@CaseOptionsAdapter
+                        }
+                        // The serial number is assigned, not typed.
+                        com.icl.surveillance.fhir.forms.FormPrefill.stage(
+                            requireContext(), form, watchLogPrefill(), locked = setOf(FormFields.WatchLog.SERIAL),
+                        )
+                        val intent = Intent(requireContext(), AddParentCaseActivity::class.java)
+                        intent.putExtra("AddParentTitle", " $titleName")
+                        intent.putExtra(QUESTIONNAIRE_FILE_PATH_KEY, form)
+                        addParentCaseLauncher.launch(intent)
+                    }
+
+                    WATCH_LOG_LIST -> {
+                        FormatterClass().saveSharedPref("listingTitle", " ${option.title}", requireContext())
+                        FormatterClass().saveSharedPref("currentCase", CaseTypes.WATCH_LOG, requireContext())
+                        startActivity(Intent(requireContext(), CaseListingActivity::class.java))
+                    }
+
                     ADD_EVD_SNAPSHOT -> {
                         val form = FormFields.EvdSnapshot.FORM
                         FormatterClass().saveSharedPref("currentCase", CaseTypes.EVD_SNAPSHOT, requireContext())
@@ -909,6 +953,7 @@ class CaseSelectionFragment : Fragment() {
                 "VHF Training" -> CaseSlugs.VHF
                 ALERT_LOG_TITLE -> CaseSlugs.ALERT_LOG
                 FVD_ALERT_TITLE -> CaseSlugs.FVD_ALERT
+                WATCH_LOG_TITLE -> CaseSlugs.WATCH_LOG
                 EVD_SNAPSHOT_TITLE -> CaseSlugs.EVD_SNAPSHOT
                 "SLR" -> CaseSlugs.RUMOR
                 "Social Investigation Form" -> CaseSlugs.RCCE
@@ -1203,6 +1248,9 @@ class CaseSelectionFragment : Fragment() {
         private const val FVD_ALERT_TITLE = "Alert Management"
         private const val ADD_FVD_ALERT = "Add New Alert Notification"
         private const val FVD_ALERT_LIST = "Alert Management List"
+        private const val WATCH_LOG_TITLE = "Watch Log Tool"
+        private const val ADD_WATCH_LOG = "Log New Call"
+        private const val WATCH_LOG_LIST = "Watch Log"
         private const val EVD_SNAPSHOT_TITLE = "EVD Daily Snapshot"
         private const val ADD_EVD_SNAPSHOT = "Add Daily Snapshot"
         private const val EVD_SNAPSHOT_LIST = "Daily Snapshot List"

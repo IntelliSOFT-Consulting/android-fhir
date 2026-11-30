@@ -1,0 +1,1185 @@
+{
+  "resourceType": "Questionnaire",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/4.0/StructureDefinition/Questionnaire"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext",
+            "code": "patient"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "patientCountyName",
+        "language": "text/fhirpath",
+        "expression": "%resource.descendants().where(linkId='a4-county').answer.value.reference"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "patientSubCountyName",
+        "language": "text/fhirpath",
+        "expression": "%resource.descendants().where(linkId='a3-sub-county').answer.value.reference"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-entryMode",
+      "valueCode": "prior-edit"
+    }
+  ],
+  "title": "PHEOC Watch Log",
+  "version": "1",
+  "description": "PHEOC call logging, triage and disposition (PHEOC-SOP-CALL-001 v1.0).",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "wl-call",
+      "text": "A. Call Details",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-serial",
+          "text": "Serial No.",
+          "type": "string",
+          "required": true,
+          "readOnly": true
+        },
+        {
+          "linkId": "wl-date",
+          "text": "Date call received",
+          "type": "date",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Cannot be a date in the future"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "dd/mm/yyyy"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDate": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/cqf-calculatedValue",
+                    "valueExpression": {
+                      "language": "text/fhirpath",
+                      "expression": "today()"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-time",
+          "text": "Time call received (24h)",
+          "type": "time",
+          "required": true
+        },
+        {
+          "linkId": "wl-officer",
+          "text": "Officer receiving call",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "linkId": "wl-content",
+      "text": "B. Call Content",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-call-type",
+          "text": "Call type",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "emergency",
+                "display": "Emergency"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "inquiry",
+                "display": "Inquiry"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "referral",
+                "display": "Referral"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "feedback",
+                "display": "Feedback"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "wrong-number",
+                "display": "Wrong number"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "flash",
+                "display": "Flash / missed call"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-call-type-other",
+          "text": "Other call type (specify)",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-call-type",
+              "operator": "=",
+              "answerCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-description",
+          "text": "Description / content of the call",
+          "type": "text",
+          "required": true
+        },
+        {
+          "linkId": "wl-signal",
+          "text": "Illness or death in more than one person in the same place and time?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "unsure",
+                "display": "Unsure"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-signal-note",
+          "text": "Public Health Signal: priority is High. Escalate to Surveillance within 15 minutes. If in doubt, treat as a signal.",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "unsure",
+                "display": "Unsure"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        }
+      ]
+    },
+    {
+      "linkId": "wl-caller",
+      "text": "C. Caller Details",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-caller-name-status",
+          "text": "Caller name",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "given",
+                "display": "Given"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "declined",
+                "display": "Declined"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-caller-name",
+          "text": "Name of caller",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-caller-name-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "given",
+                "display": "Given"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-phone-status",
+          "text": "Phone number",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "given",
+                "display": "Given"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "declined",
+                "display": "Declined"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-phone",
+          "text": "Caller's phone number",
+          "type": "string",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "phone-number",
+                    "display": "Phone Number"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Enter a valid phone number, 10 to 13 characters: 07xxxxxxxx, or with the country code, e.g. +254"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/regex",
+              "valueString": "^(0\\d{9}|\\+[1-9]\\d{8,11}|[1-9]\\d{9,11})$"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "e.g., +254700000000"
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "wl-phone-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "given",
+                "display": "Given"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "wl-location",
+      "text": "D. Location of Caller / Event",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-location-note",
+          "text": "Not needed for a flash or wrong number.",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "wl-call-type",
+              "operator": "=",
+              "answerCoding": {
+                "code": "flash",
+                "display": "Flash / missed call"
+              }
+            },
+            {
+              "question": "wl-call-type",
+              "operator": "=",
+              "answerCoding": {
+                "code": "wrong-number",
+                "display": "Wrong number"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "a4-county",
+          "text": "County",
+          "type": "reference",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-answerExpression",
+              "valueExpression": {
+                "language": "application/x-fhir-query",
+                "expression": "Location?partof=Location/0&_sort=name"
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-choiceColumn",
+              "extension": [
+                {
+                  "url": "path",
+                  "valueString": "name"
+                },
+                {
+                  "url": "forDisplay",
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-call-type",
+              "operator": "!=",
+              "answerCoding": {
+                "code": "flash",
+                "display": "Flash / missed call"
+              }
+            },
+            {
+              "question": "wl-call-type",
+              "operator": "!=",
+              "answerCoding": {
+                "code": "wrong-number",
+                "display": "Wrong number"
+              }
+            }
+          ],
+          "enableBehavior": "all"
+        },
+        {
+          "linkId": "a3-sub-county",
+          "text": "Sub County",
+          "type": "reference",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-answerExpression",
+              "valueExpression": {
+                "language": "application/x-fhir-query",
+                "expression": "Location?partof={{%patientCountyName}}&_sort=name"
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-choiceColumn",
+              "extension": [
+                {
+                  "url": "path",
+                  "valueString": "name"
+                },
+                {
+                  "url": "forDisplay",
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-call-type",
+              "operator": "!=",
+              "answerCoding": {
+                "code": "flash",
+                "display": "Flash / missed call"
+              }
+            },
+            {
+              "question": "wl-call-type",
+              "operator": "!=",
+              "answerCoding": {
+                "code": "wrong-number",
+                "display": "Wrong number"
+              }
+            }
+          ],
+          "enableBehavior": "all"
+        },
+        {
+          "linkId": "wl-village",
+          "text": "Village / Locality (type Declined if the caller will not say)",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-call-type",
+              "operator": "!=",
+              "answerCoding": {
+                "code": "flash",
+                "display": "Flash / missed call"
+              }
+            },
+            {
+              "question": "wl-call-type",
+              "operator": "!=",
+              "answerCoding": {
+                "code": "wrong-number",
+                "display": "Wrong number"
+              }
+            }
+          ],
+          "enableBehavior": "all"
+        }
+      ]
+    },
+    {
+      "linkId": "wl-triage",
+      "text": "E. Triage",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-priority",
+          "text": "Priority",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "high",
+                "display": "High"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "medium",
+                "display": "Medium"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "low",
+                "display": "Low"
+              }
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-priority-guide",
+          "text": "High: suspected outbreak or mass casualty. Medium: a single unexplained case. Low: inquiries, wrong numbers and flashes.",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-priority-high",
+          "text": "Priority: High (Public Health Signal)",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "unsure",
+                "display": "Unsure"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        }
+      ]
+    },
+    {
+      "linkId": "wl-action",
+      "text": "F. Action Taken",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-action-taken",
+          "text": "Action taken",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "escalated",
+                "display": "Escalated to Surveillance"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "advised",
+                "display": "Advised caller"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "called-back",
+                "display": "Called back"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "referred",
+                "display": "Referred"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "callback-unreachable",
+                "display": "Callback attempted - unreachable"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no-action",
+                "display": "No action required"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-action-other",
+          "text": "Other action (specify)",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-action-taken",
+              "operator": "=",
+              "answerCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-referral",
+          "text": "Referral made to",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "none",
+                "display": "None"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "sub-county-health",
+                "display": "Sub-County Health Office"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "county-health",
+                "display": "County Health Office"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "health-facility",
+                "display": "Health facility"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "national-pheoc",
+                "display": "National PHEOC"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-referral-other",
+          "text": "Other referral (specify)",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-referral",
+              "operator": "=",
+              "answerCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-escalated-at",
+          "text": "Date and time escalated to Surveillance",
+          "type": "dateTime",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "unsure",
+                "display": "Unsure"
+              }
+            },
+            {
+              "question": "wl-action-taken",
+              "operator": "=",
+              "answerCoding": {
+                "code": "escalated",
+                "display": "Escalated to Surveillance"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "wl-escalated-to",
+          "text": "Surveillance officer escalated to",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "wl-signal",
+              "operator": "=",
+              "answerCoding": {
+                "code": "unsure",
+                "display": "Unsure"
+              }
+            },
+            {
+              "question": "wl-action-taken",
+              "operator": "=",
+              "answerCoding": {
+                "code": "escalated",
+                "display": "Escalated to Surveillance"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        }
+      ]
+    },
+    {
+      "linkId": "wl-disposition",
+      "text": "G. Status",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "wl-status",
+          "text": "Status",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "open-pending-verification",
+                "display": "Open - Pending Verification"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "open-unreachable",
+                "display": "Open - Unreachable"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "open-awaiting-callback",
+                "display": "Open - Awaiting Callback"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "closed-action-complete",
+                "display": "Closed - Action Complete"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "closed-no-action",
+                "display": "Closed - No Action Required"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "closed-unreachable",
+                "display": "Closed - Unreachable"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "closed-referred-out",
+                "display": "Closed - Referred Out"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "closed-not-mandate",
+                "display": "Closed - Not PHEOC Mandate"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "wl-status-reason",
+          "text": "Reason it is still open",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-pending-verification",
+                "display": "Open - Pending Verification"
+              }
+            },
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-unreachable",
+                "display": "Open - Unreachable"
+              }
+            },
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-awaiting-callback",
+                "display": "Open - Awaiting Callback"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "wl-follow-up-owner",
+          "text": "Follow-up owner",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-pending-verification",
+                "display": "Open - Pending Verification"
+              }
+            },
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-unreachable",
+                "display": "Open - Unreachable"
+              }
+            },
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-awaiting-callback",
+                "display": "Open - Awaiting Callback"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "wl-follow-up",
+          "text": "Next follow-up (date and time)",
+          "type": "dateTime",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-pending-verification",
+                "display": "Open - Pending Verification"
+              }
+            },
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-unreachable",
+                "display": "Open - Unreachable"
+              }
+            },
+            {
+              "question": "wl-status",
+              "operator": "=",
+              "answerCoding": {
+                "code": "open-awaiting-callback",
+                "display": "Open - Awaiting Callback"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "wl-flash-note",
+          "text": "A flash or wrong number: attempt one callback, then close as Unreachable or No Action Required.",
+          "type": "display",
+          "enableWhen": [
+            {
+              "question": "wl-call-type",
+              "operator": "=",
+              "answerCoding": {
+                "code": "flash",
+                "display": "Flash / missed call"
+              }
+            },
+            {
+              "question": "wl-call-type",
+              "operator": "=",
+              "answerCoding": {
+                "code": "wrong-number",
+                "display": "Wrong number"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        }
+      ]
+    }
+  ]
+}

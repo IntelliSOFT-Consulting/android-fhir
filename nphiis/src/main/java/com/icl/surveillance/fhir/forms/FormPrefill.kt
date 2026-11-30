@@ -25,6 +25,7 @@ object FormPrefill {
     private const val PREF_FORM = "formPrefillFor"
     private const val PREF_VALUES = "formPrefillValues"
     private const val PREF_LOCKED = "formPrefillLocked"
+    private val TIME_OF_DAY = Regex("^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$")
 
     /** Separates the answers of a repeating question in one staged value, e.g. several symptoms. */
     const val MULTI = "\u001F"
@@ -310,6 +311,9 @@ object FormPrefill {
 
             Questionnaire.QuestionnaireItemType.DATE -> runCatching { DateType(raw) }.getOrNull()
             Questionnaire.QuestionnaireItemType.DATETIME -> runCatching { DateTimeType(raw) }.getOrNull()
+            // "HH:mm" or "HH:mm:ss".
+            Questionnaire.QuestionnaireItemType.TIME ->
+                raw.takeIf { TIME_OF_DAY.matches(it) }?.let { org.hl7.fhir.r4.model.TimeType(if (it.length == 5) "$it:00" else it) }
             Questionnaire.QuestionnaireItemType.INTEGER -> raw.toIntOrNull()?.let { IntegerType(it) }
             Questionnaire.QuestionnaireItemType.DECIMAL ->
                 raw.toBigDecimalOrNull()?.let { org.hl7.fhir.r4.model.DecimalType(it) }

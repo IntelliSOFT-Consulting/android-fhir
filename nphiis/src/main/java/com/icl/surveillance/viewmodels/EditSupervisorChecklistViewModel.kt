@@ -483,6 +483,12 @@ class EditSupervisorChecklistViewModel(
             LocalWins.update(fhirEngine, patient)
             return
         }
+        if (questionnaire == FormFields.WatchLog.FORM) {
+            val patient = fhirEngine.get<Patient>(patientId)
+            patient.name = mutableListOf(com.icl.surveillance.fhir.forms.WatchLogs.nameOf(answers))
+            LocalWins.update(fhirEngine, patient)
+            return
+        }
         if (questionnaire == FormFields.FvdAlert.FORM) {
             val patient = fhirEngine.get<Patient>(patientId)
             patient.name = mutableListOf(com.icl.surveillance.fhir.forms.FvdAlerts.nameOf(answers))

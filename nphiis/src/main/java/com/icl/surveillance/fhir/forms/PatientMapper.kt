@@ -120,6 +120,7 @@ object EpidNumber {
     const val MPOX_VACCINATION = "MPOVAC-"
     const val ALERT_LOG = "ALR-"
     const val FVD_ALERT = "FVD-"
+    const val WATCH_LOG = "WLG-"
 
     fun kenyan(county: String, subCounty: String, tag: String): String {
         val formatter = FormatterClass()

@@ -131,6 +131,17 @@ class PatientItemViewHolder(binding: PatientListItemViewBinding) :
                 }
 
                 // FVD alerts: when notified, what was reported and the verification conclusion.
+                // Watch Log calls: serial, call type and priority, and the call's status.
+                "watch-log" -> {
+                    this.tvPatientNameLabel.text = "Caller"
+                    this.tvEpidLabel.text = "Serial No"
+                    this.epid.text = patientItem.epid
+                    this.tvDateLabel.text = "Call Date"
+                    this.tvLabLabel.text = "Type · Priority"
+                    this.labResults.text = patientItem.labResults
+                    this.tvFinalClassificationLabel.text = "Status"
+                }
+
                 "fvd-alert-notification" -> {
                     this.tvPatientNameLabel.text = "Alert"
                     this.tvEpidLabel.text = "Alert No"

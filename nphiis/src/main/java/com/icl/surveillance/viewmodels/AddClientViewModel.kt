@@ -1047,6 +1047,16 @@ class AddClientViewModel(application: Application, private val state: SavedState
                     saveEpid(EpidNumber.kenyan(county, subCounty, EpidNumber.FVD_ALERT))
                 }
 
+                CaseSlugs.WATCH_LOG -> {
+                    patient.name = mutableListOf(com.icl.surveillance.fhir.forms.WatchLogs.nameOf(answers))
+                    // Where the caller or event is; a flash or wrong number falls back to the user's area.
+                    val (county, subCounty) = applyResidence(patient, answers, context)
+                    saveEpid(EpidNumber.kenyan(county, subCounty, EpidNumber.WATCH_LOG))
+                    com.icl.surveillance.fhir.forms.WatchLogs.markUsed(
+                        context, answers.answerOf(FormFields.WatchLog.SERIAL),
+                    )
+                }
+
                 CaseSlugs.EVD_SNAPSHOT -> {
                     // An aggregate report: no person. The record is named after the report.
                     startSummaryMeasure("EVD Daily Snapshot")
