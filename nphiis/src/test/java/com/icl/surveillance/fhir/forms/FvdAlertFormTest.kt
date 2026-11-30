@@ -35,7 +35,8 @@ class FvdAlertFormTest {
         val ids = items(form.item).map { it.linkId }.toSet()
         (FormFields.FvdAlert.LIST_CODES + listOf(
             FormFields.Residence.COUNTY, FormFields.Residence.SUB_COUNTY, FormFields.Person.SEX,
-            FormFields.FvdAlert.RECEIVED_BY, FormFields.FvdAlert.NOTIFY_COUNTY, FormFields.FvdAlert.NOTIFY_SUB_COUNTY,
+            FormFields.FvdAlert.RECEIVED_BY, FormFields.ReportingSite.GROUP, FormFields.ReportingSite.USER_ROLE,
+            *FormFields.ReportingSite.COUNTY_VARIANTS.toTypedArray(), *FormFields.ReportingSite.FACILITY_VARIANTS.toTypedArray(),
             FormFields.FvdAlert.VILLAGE, FormFields.FvdAlert.FACILITY, FormFields.FvdAlert.CASE_NAME,
             FormFields.FvdAlert.OFFICER_NAME, FormFields.FvdAlert.OFFICER_DATE,
         )).forEach { assertTrue("missing $it", it in ids) }
@@ -45,7 +46,8 @@ class FvdAlertFormTest {
     fun `conditions name an answer of an earlier question`() {
         val all = items(form.item)
         all.forEachIndexed { index, item ->
-            item.enableWhen.forEach { condition ->
+            // The reporting site shows the section for the user's role (a hidden text answer).
+            item.enableWhen.filter { it.question != FormFields.ReportingSite.USER_ROLE }.forEach { condition ->
                 val question = all.take(index).single { it.linkId == condition.question }
                 assertTrue(item.linkId, question.answerOption.any { it.valueCoding.equalsDeep(condition.answerCoding) })
             }

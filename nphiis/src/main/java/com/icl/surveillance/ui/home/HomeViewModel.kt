@@ -45,7 +45,7 @@ class HomeViewModel(application: Application, private val state: SavedStateHandl
         return Diseases.values().filter { it.count == ADAM_STAGE && it !in HIDDEN }.toList()
     }
 
-    /** Tools of the EOC module (home tile [Layout.EOC]). */
+    /** Tools of the EOC module (home tile [Layout.EOC]); none yet, the tile shows "coming soon". */
     fun getEocList(): List<Diseases> {
         return Diseases.values().filter { it.count == EOC_STAGE }.toList()
     }
@@ -99,10 +99,10 @@ class HomeViewModel(application: Application, private val state: SavedStateHandl
             R.string.evd_snapshot, HomeViewModel.ADAM_STAGE, 53
         ),
 
-        // Emergency Operations Centre: FVD Alert Notification Form.
+        // Alert Management (FVD Alert Notification Form).
         FVD_ALERT(
             R.drawable.searching,
-            R.string.fvd_alert, HomeViewModel.EOC_STAGE, 80
+            R.string.fvd_alert, HomeViewModel.ADAM_STAGE, 80
         ),
 
         // Mass
@@ -221,7 +221,7 @@ class HomeViewModel(application: Application, private val state: SavedStateHandl
         /** Stage/count shared by the EOC home tile and its tools. */
         const val EOC_STAGE = 8
 
-        /** Tools kept in the code but not shown on the home screens (VHF Training, Alert Triage). */
-        private val HIDDEN = setOf(Diseases.TRAININGS, Diseases.ALERT_LOG)
+        /** Tools kept in the code but not shown on the home screens (Alert Triage, EVD Daily Snapshot). */
+        private val HIDDEN = setOf(Diseases.ALERT_LOG, Diseases.EVD_SNAPSHOT)
     }
 }

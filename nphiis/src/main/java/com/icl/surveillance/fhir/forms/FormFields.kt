@@ -30,7 +30,7 @@ object CaseTypes {
     /** Outbreak Response: Sub-County Daily Enhanced EVD Surveillance Snapshot (aggregate). */
     const val EVD_SNAPSHOT = "EVD Daily Snapshot"
 
-    /** EOC: FVD Alert Notification Form. */
+    /** Outbreak Response: Alert Management (FVD Alert Notification Form). The stored name is unchanged. */
     const val FVD_ALERT = "FVD Alert Notification"
 
     /** Modules whose submissions create a case (Patient + Encounter) and appear in case lists. */
@@ -556,13 +556,11 @@ object FormFields {
         const val CLASSIFICATION = "alert-classification"
     }
 
-    /** FVD Alert Notification Form (fvd-alert-notification.json, version 1), EOC module. */
+    /** FVD Alert Notification Form (fvd-alert-notification.json, version 1): Alert Management in the Outbreak Response Module. */
     object FvdAlert {
         const val FORM = "fvd-alert-notification.json"
         const val NOTIFICATION_DATE = "fvd-notification-date"
         const val RECEIVED_BY = "fvd-received-by"
-        const val NOTIFY_COUNTY = "fvd-notify-county"
-        const val NOTIFY_SUB_COUNTY = "fvd-notify-sub-county"
         const val VILLAGE = "fvd-village"
         const val FACILITY = "fvd-facility"
         const val NATURE = "fvd-alert-nature"

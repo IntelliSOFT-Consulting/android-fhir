@@ -242,8 +242,9 @@ class CaseSelectionFragment : Fragment() {
     }
 
     /**
-     * Starting answers of a new FVD alert: today's dates, and the signed-in user's name, county
-     * and sub-county as where it was received (the alert's own location is left to fill in).
+     * Starting answers of a new FVD alert: today's dates and the signed-in user's name. The
+     * reporting site (where it was received) is filled from the user's assigned area, as on the
+     * other case forms; the alert's own location is left to fill in.
      */
     private fun fvdAlertPrefill(): Map<String, String> {
         val formatter = FormatterClass()
@@ -256,12 +257,6 @@ class CaseSelectionFragment : Fragment() {
             pref("fullNames")?.let {
                 put(FormFields.FvdAlert.RECEIVED_BY, it)
                 put(FormFields.FvdAlert.OFFICER_NAME, it)
-            }
-            pref("county")?.let {
-                put(FormFields.FvdAlert.NOTIFY_COUNTY, com.icl.surveillance.fhir.forms.FormPrefill.locationReference(it, pref("countyName")))
-            }
-            pref("subCounty")?.let {
-                put(FormFields.FvdAlert.NOTIFY_SUB_COUNTY, com.icl.surveillance.fhir.forms.FormPrefill.locationReference(it, pref("subCountyName")))
             }
         }
     }
@@ -1205,9 +1200,9 @@ class CaseSelectionFragment : Fragment() {
         private const val ALERT_LOG_TITLE = "Alert Triage"
         private const val ADD_ALERT = "Add New Alert"
         private const val ALERT_LOG_LIST = "Alert Triage List"
-        private const val FVD_ALERT_TITLE = "FVD Alert Notification"
-        private const val ADD_FVD_ALERT = "Add New FVD Alert"
-        private const val FVD_ALERT_LIST = "FVD Alert List"
+        private const val FVD_ALERT_TITLE = "Alert Management"
+        private const val ADD_FVD_ALERT = "Add New Alert Notification"
+        private const val FVD_ALERT_LIST = "Alert Management List"
         private const val EVD_SNAPSHOT_TITLE = "EVD Daily Snapshot"
         private const val ADD_EVD_SNAPSHOT = "Add Daily Snapshot"
         private const val EVD_SNAPSHOT_LIST = "Daily Snapshot List"

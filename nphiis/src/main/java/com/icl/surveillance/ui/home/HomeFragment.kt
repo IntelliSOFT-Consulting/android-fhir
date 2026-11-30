@@ -160,8 +160,9 @@ class HomeFragment : Fragment() {
                showComingSoon()
             }
 
+            // EOC: no tools yet.
             HomeViewModel.EOC_STAGE -> {
-                handleClick(HomeViewModel.EOC_STAGE.toString(), title)
+                showComingSoon()
             }
 
             HomeViewModel.ADAM_STAGE -> {
