@@ -277,6 +277,43 @@ class CaseSelectionFragment : Fragment() {
         }
     }
 
+    /** Starting answers of a new Mpox case investigation: today's date of investigation. */
+    private fun mpoxCasePrefill(): Map<String, String> =
+        mapOf(FormFields.MpoxCase.INVESTIGATION_DATE to java.time.LocalDate.now().toString())
+
+    /** Starting answers of a new cholera case: today's date of investigation. */
+    private fun choleraCasePrefill(): Map<String, String> =
+        mapOf(FormFields.CholeraCase.INVESTIGATION_DATE to java.time.LocalDate.now().toString())
+
+    /** Starting answers of a new preparedness assessment: today's date and the user's county. */
+    private fun mpoxPreparednessPrefill(): Map<String, String> {
+        val formatter = FormatterClass()
+        fun pref(key: String) = formatter.getSharedPref(key, requireContext())
+            ?.trim()?.takeIf { it.isNotBlank() && !it.equals("null", ignoreCase = true) && it != "N/A" }
+        return buildMap {
+            put(FormFields.MpoxPreparedness.DATE, java.time.LocalDate.now().toString())
+            pref("county")?.let {
+                put(FormFields.Residence.COUNTY, com.icl.surveillance.fhir.forms.FormPrefill.locationReference(it, pref("countyName")))
+            }
+        }
+    }
+
+    /** Opens a new record of [caseType] in [form], with [prefill] as its starting answers. */
+    private fun startNewRecord(caseType: String, @androidx.annotation.StringRes titleId: Int, form: String, prefill: Map<String, String>, titleName: String?) {
+        FormatterClass().saveSharedPref("currentCase", caseType, requireContext())
+        FormatterClass().saveSharedPref("AddParentTitle", getString(titleId), requireContext())
+        FormatterClass().saveSharedPref("questionnaire", form, requireContext())
+        if (!checkIfUserIsAllowedToAction()) {
+            showPermissionErrorDialog(requireContext())
+            return
+        }
+        com.icl.surveillance.fhir.forms.FormPrefill.stage(requireContext(), form, prefill)
+        val intent = Intent(requireContext(), AddParentCaseActivity::class.java)
+        intent.putExtra("AddParentTitle", " $titleName")
+        intent.putExtra(QUESTIONNAIRE_FILE_PATH_KEY, form)
+        addParentCaseLauncher.launch(intent)
+    }
+
     /** Sets up the RecyclerView with the case options. */
     private fun setupRecyclerView() {
         val titleName = FormatterClass().getSharedPref("grandTitle", requireContext())
@@ -290,6 +327,9 @@ class CaseSelectionFragment : Fragment() {
                 getString(R.string.alert_log) -> ALERT_LOG_TITLE
                 getString(R.string.fvd_alert) -> FVD_ALERT_TITLE
                 getString(R.string.watch_log) -> WATCH_LOG_TITLE
+                getString(R.string.mpox_case) -> MPOX_CASE_TITLE
+                getString(R.string.cholera_case) -> CHOLERA_CASE_TITLE
+                getString(R.string.mpox_preparedness) -> MPOX_PREPAREDNESS_TITLE
                 getString(R.string.evd_snapshot) -> EVD_SNAPSHOT_TITLE
                 "Social Listening and Rumor Tracking Tool" -> "SLR"
                 "RCCE Tools" -> "RCCE"
@@ -305,6 +345,9 @@ class CaseSelectionFragment : Fragment() {
                 ALERT_LOG_TITLE -> ADD_ALERT
                 FVD_ALERT_TITLE -> ADD_FVD_ALERT
                 WATCH_LOG_TITLE -> ADD_WATCH_LOG
+                MPOX_CASE_TITLE -> ADD_MPOX_CASE
+                CHOLERA_CASE_TITLE -> ADD_CHOLERA_CASE
+                MPOX_PREPAREDNESS_TITLE -> ADD_MPOX_PREPAREDNESS
                 EVD_SNAPSHOT_TITLE -> ADD_EVD_SNAPSHOT
                 "VHF" -> VHF_ADD
                 else -> "Add New $title Case"
@@ -317,6 +360,9 @@ class CaseSelectionFragment : Fragment() {
                 ALERT_LOG_TITLE -> ALERT_LOG_LIST
                 FVD_ALERT_TITLE -> FVD_ALERT_LIST
                 WATCH_LOG_TITLE -> WATCH_LOG_LIST
+                MPOX_CASE_TITLE -> MPOX_CASE_LIST
+                CHOLERA_CASE_TITLE -> CHOLERA_CASE_LIST
+                MPOX_PREPAREDNESS_TITLE -> MPOX_PREPAREDNESS_LIST
                 EVD_SNAPSHOT_TITLE -> EVD_SNAPSHOT_LIST
                 "VHF" -> VHF_LIST
                 else -> "$title Case List"
@@ -729,6 +775,38 @@ class CaseSelectionFragment : Fragment() {
                         startActivity(Intent(requireContext(), CaseListingActivity::class.java))
                     }
 
+                    ADD_MPOX_CASE -> startNewRecord(
+                        CaseTypes.MPOX_CASE, R.string.mpox_case, FormFields.MpoxCase.FORM, mpoxCasePrefill(), titleName,
+                    )
+
+                    MPOX_CASE_LIST -> {
+                        FormatterClass().saveSharedPref("listingTitle", " ${option.title}", requireContext())
+                        FormatterClass().saveSharedPref("currentCase", CaseTypes.MPOX_CASE, requireContext())
+                        startActivity(Intent(requireContext(), CaseListingActivity::class.java))
+                    }
+
+                    ADD_CHOLERA_CASE -> startNewRecord(
+                        CaseTypes.CHOLERA_CASE, R.string.cholera_case, FormFields.CholeraCase.FORM,
+                        choleraCasePrefill(), titleName,
+                    )
+
+                    CHOLERA_CASE_LIST -> {
+                        FormatterClass().saveSharedPref("listingTitle", " ${option.title}", requireContext())
+                        FormatterClass().saveSharedPref("currentCase", CaseTypes.CHOLERA_CASE, requireContext())
+                        startActivity(Intent(requireContext(), CaseListingActivity::class.java))
+                    }
+
+                    ADD_MPOX_PREPAREDNESS -> startNewRecord(
+                        CaseTypes.MPOX_PREPAREDNESS, R.string.mpox_preparedness, FormFields.MpoxPreparedness.FORM,
+                        mpoxPreparednessPrefill(), titleName,
+                    )
+
+                    MPOX_PREPAREDNESS_LIST -> {
+                        FormatterClass().saveSharedPref("listingTitle", " ${option.title}", requireContext())
+                        FormatterClass().saveSharedPref("currentCase", CaseTypes.MPOX_PREPAREDNESS, requireContext())
+                        startActivity(Intent(requireContext(), CaseListingActivity::class.java))
+                    }
+
                     ADD_EVD_SNAPSHOT -> {
                         val form = FormFields.EvdSnapshot.FORM
                         FormatterClass().saveSharedPref("currentCase", CaseTypes.EVD_SNAPSHOT, requireContext())
@@ -954,6 +1032,9 @@ class CaseSelectionFragment : Fragment() {
                 ALERT_LOG_TITLE -> CaseSlugs.ALERT_LOG
                 FVD_ALERT_TITLE -> CaseSlugs.FVD_ALERT
                 WATCH_LOG_TITLE -> CaseSlugs.WATCH_LOG
+                MPOX_CASE_TITLE -> CaseSlugs.MPOX_CASE
+                CHOLERA_CASE_TITLE -> CaseSlugs.CHOLERA_CASE
+                MPOX_PREPAREDNESS_TITLE -> CaseSlugs.MPOX_PREPAREDNESS
                 EVD_SNAPSHOT_TITLE -> CaseSlugs.EVD_SNAPSHOT
                 "SLR" -> CaseSlugs.RUMOR
                 "Social Investigation Form" -> CaseSlugs.RCCE
@@ -1251,6 +1332,15 @@ class CaseSelectionFragment : Fragment() {
         private const val WATCH_LOG_TITLE = "Watch Log Tool"
         private const val ADD_WATCH_LOG = "Log New Call"
         private const val WATCH_LOG_LIST = "Watch Log"
+        private const val MPOX_CASE_TITLE = "Mpox Case Investigation"
+        private const val ADD_MPOX_CASE = "Add New Mpox Case Investigation"
+        private const val MPOX_CASE_LIST = "Mpox Case Investigation List"
+        private const val CHOLERA_CASE_TITLE = "Cholera Case Investigation"
+        private const val ADD_CHOLERA_CASE = "Add New Cholera Case Investigation"
+        private const val CHOLERA_CASE_LIST = "Cholera Case Investigation List"
+        private const val MPOX_PREPAREDNESS_TITLE = "Mpox Preparedness Assessment"
+        private const val ADD_MPOX_PREPAREDNESS = "Add New Assessment"
+        private const val MPOX_PREPAREDNESS_LIST = "Assessment List"
         private const val EVD_SNAPSHOT_TITLE = "EVD Daily Snapshot"
         private const val ADD_EVD_SNAPSHOT = "Add Daily Snapshot"
         private const val EVD_SNAPSHOT_LIST = "Daily Snapshot List"

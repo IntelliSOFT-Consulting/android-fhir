@@ -468,30 +468,6 @@
       ],
       "item": [
         {
-          "linkId": "wl-location-note",
-          "text": "Not needed for a flash or wrong number.",
-          "type": "display",
-          "enableWhen": [
-            {
-              "question": "wl-call-type",
-              "operator": "=",
-              "answerCoding": {
-                "code": "flash",
-                "display": "Flash / missed call"
-              }
-            },
-            {
-              "question": "wl-call-type",
-              "operator": "=",
-              "answerCoding": {
-                "code": "wrong-number",
-                "display": "Wrong number"
-              }
-            }
-          ],
-          "enableBehavior": "any"
-        },
-        {
           "linkId": "a4-county",
           "text": "County",
           "type": "reference",
@@ -517,26 +493,7 @@
               ]
             }
           ],
-          "required": true,
-          "enableWhen": [
-            {
-              "question": "wl-call-type",
-              "operator": "!=",
-              "answerCoding": {
-                "code": "flash",
-                "display": "Flash / missed call"
-              }
-            },
-            {
-              "question": "wl-call-type",
-              "operator": "!=",
-              "answerCoding": {
-                "code": "wrong-number",
-                "display": "Wrong number"
-              }
-            }
-          ],
-          "enableBehavior": "all"
+          "required": true
         },
         {
           "linkId": "a3-sub-county",
@@ -564,53 +521,34 @@
               ]
             }
           ],
-          "required": true,
-          "enableWhen": [
-            {
-              "question": "wl-call-type",
-              "operator": "!=",
-              "answerCoding": {
-                "code": "flash",
-                "display": "Flash / missed call"
-              }
-            },
-            {
-              "question": "wl-call-type",
-              "operator": "!=",
-              "answerCoding": {
-                "code": "wrong-number",
-                "display": "Wrong number"
-              }
-            }
-          ],
-          "enableBehavior": "all"
+          "required": true
         },
         {
           "linkId": "wl-village",
           "text": "Village / Locality (type Declined if the caller will not say)",
           "type": "string",
-          "required": true,
-          "enableWhen": [
-            {
-              "question": "wl-call-type",
-              "operator": "!=",
-              "answerCoding": {
-                "code": "flash",
-                "display": "Flash / missed call"
-              }
-            },
-            {
-              "question": "wl-call-type",
-              "operator": "!=",
-              "answerCoding": {
-                "code": "wrong-number",
-                "display": "Wrong number"
-              }
-            }
-          ],
-          "enableBehavior": "all"
+          "required": true
         }
-      ]
+      ],
+      "enableWhen": [
+        {
+          "question": "wl-call-type",
+          "operator": "!=",
+          "answerCoding": {
+            "code": "flash",
+            "display": "Flash / missed call"
+          }
+        },
+        {
+          "question": "wl-call-type",
+          "operator": "!=",
+          "answerCoding": {
+            "code": "wrong-number",
+            "display": "Wrong number"
+          }
+        }
+      ],
+      "enableBehavior": "all"
     },
     {
       "linkId": "wl-triage",
@@ -673,56 +611,22 @@
                 "display": "Low"
               }
             }
-          ],
-          "enableWhen": [
-            {
-              "question": "wl-signal",
-              "operator": "=",
-              "answerCoding": {
-                "code": "no",
-                "display": "No"
-              }
-            }
           ]
         },
         {
           "linkId": "wl-priority-guide",
           "text": "High: suspected outbreak or mass casualty. Medium: a single unexplained case. Low: inquiries, wrong numbers and flashes.",
-          "type": "display",
-          "enableWhen": [
-            {
-              "question": "wl-signal",
-              "operator": "=",
-              "answerCoding": {
-                "code": "no",
-                "display": "No"
-              }
-            }
-          ]
-        },
+          "type": "display"
+        }
+      ],
+      "enableWhen": [
         {
-          "linkId": "wl-priority-high",
-          "text": "Priority: High (Public Health Signal)",
-          "type": "display",
-          "enableWhen": [
-            {
-              "question": "wl-signal",
-              "operator": "=",
-              "answerCoding": {
-                "code": "yes",
-                "display": "Yes"
-              }
-            },
-            {
-              "question": "wl-signal",
-              "operator": "=",
-              "answerCoding": {
-                "code": "unsure",
-                "display": "Unsure"
-              }
-            }
-          ],
-          "enableBehavior": "any"
+          "question": "wl-signal",
+          "operator": "=",
+          "answerCoding": {
+            "code": "no",
+            "display": "No"
+          }
         }
       ]
     },

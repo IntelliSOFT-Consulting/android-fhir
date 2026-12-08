@@ -223,6 +223,37 @@ class SummarizedActivity : AppCompatActivity() {
             // The alert's specimens and their results, as for VHF cases.
             CaseSlugs.ALERT_LOG -> listOf("Laboratory" to VhfSpecimensFragment())
 
+            // As for VHF: the specimens collected and the laboratory's results on them, with the
+            // final classification derived from them; and a contact's daily follow up (days 0-21).
+            CaseSlugs.MPOX_CASE -> listOf(
+                "Laboratory" to VhfSpecimensFragment(),
+                "Follow up" to com.icl.surveillance.ui.patients.custom.MpoxFollowUpFragment(),
+            )
+
+            // Laboratory results and the case outcome are filled later, each a child record of the
+            // case; both can be updated (e.g. preliminary then final results).
+            // The specimen collected (tracked on its own, as for VHF, with the RDT and the lab
+            // form's results as reports on it); then the lab results and outcome records.
+            CaseSlugs.CHOLERA_CASE -> listOf(
+                "Specimens" to VhfSpecimensFragment.newInstance(showClassification = false),
+                "Laboratory" to FollowUpFormFragment.newInstance(
+                    FormFields.CholeraCase.LAB_TITLE,
+                    FormFields.CholeraCase.LAB_FORM,
+                    allowUpdates = true,
+                ),
+                "Outcome" to FollowUpFormFragment.newInstance(
+                    FormFields.CholeraCase.OUTCOME_TITLE,
+                    FormFields.CholeraCase.OUTCOME_FORM,
+                    allowUpdates = true,
+                    emptyMessage = "No outcome recorded yet",
+                ),
+            )
+
+            // The county's readiness score, overall and by section.
+            CaseSlugs.MPOX_PREPAREDNESS -> listOf(
+                "Readiness" to com.icl.surveillance.ui.patients.custom.MpoxReadinessFragment()
+            )
+
             CaseSlugs.VL -> {
                 listOf(
                     "Laboratory Examination" to VlLabFragment(),
@@ -330,6 +361,13 @@ class SummarizedActivity : AppCompatActivity() {
         latestEncounter: String,
         observations: List<PatientListViewModel.ObservationItem>,
     ): List<OutputGroup> {
+        // Mpox: a contact has no clinical or care information.
+        if (latestEncounter == CaseSlugs.MPOX_CASE) {
+            val mpoxCaseType = observations.find { it.code == FormFields.MpoxCase.CASE_TYPE }?.value
+            return if (com.icl.surveillance.fhir.forms.MpoxCases.isContact(mpoxCaseType)) {
+                all.filterNot { it.linkId in MPOX_CONTACT_SKIPPED_SECTIONS }
+            } else all
+        }
         if (latestEncounter != CaseSlugs.VHF) return all
         val caseType = observations.find { it.code == FormFields.Vhf.CASE_TYPE }?.value.orEmpty()
         if (!caseType.equals(FormFields.Vhf.CASE_TYPE_CONTACT, ignoreCase = true)) return all
@@ -424,12 +462,19 @@ class SummarizedActivity : AppCompatActivity() {
         val numberLabel = when (latestEncounter) {
             CaseSlugs.ALERT_LOG, CaseSlugs.FVD_ALERT -> "Alert No"
             CaseSlugs.WATCH_LOG -> "Call No"
+            CaseSlugs.MPOX_PREPAREDNESS -> "Assessment No"
             else -> "EPID"
         }
-        binding.summaryChip.text = if (epid.isNotBlank()) {
-            "$numberLabel: $epid"
-        } else {
-            "Auto-generated"
+        binding.summaryChip.text = when {
+            // The device holds only the prefix (e.g. "KEN-GAR-DAA-2026-CHL-"); the server adds
+            // the case number when the record syncs.
+            numberLabel == "EPID" && epid.endsWith("-") -> "EPID: Pending sync"
+            epid.isNotBlank() -> "$numberLabel: $epid"
+            // An assessment has no number: it is known by its county and date of entry.
+            latestEncounter == CaseSlugs.MPOX_PREPAREDNESS ->
+                data.observations.find { it.code == FormFields.MpoxPreparedness.DATE }?.value
+                    ?.takeIf { it.isNotBlank() }?.let { "Date of entry: ${it.take(10)}" } ?: "Assessment"
+            else -> "Auto-generated"
         }
     }
 
@@ -701,6 +746,9 @@ class SummarizedActivity : AppCompatActivity() {
             CaseSlugs.ALERT_LOG -> FormFields.AlertLog.FORM
             CaseSlugs.FVD_ALERT -> FormFields.FvdAlert.FORM
             CaseSlugs.WATCH_LOG -> FormFields.WatchLog.FORM
+            CaseSlugs.MPOX_CASE -> FormFields.MpoxCase.FORM
+            CaseSlugs.CHOLERA_CASE -> FormFields.CholeraCase.FORM
+            CaseSlugs.MPOX_PREPAREDNESS -> FormFields.MpoxPreparedness.FORM
             CaseSlugs.EVD_SNAPSHOT -> FormFields.EvdSnapshot.FORM
             CaseSlugs.MOH_505 -> "moh505.json"
             CaseSlugs.MPOX_INFORMATION -> "mpox-tally-sheet.json"
@@ -855,3 +903,6 @@ class SummarizedActivity : AppCompatActivity() {
 
 /** VHF case-form pages a contact skips (enableWhen Type of case != Contact). */
 private val CONTACT_SKIPPED_SECTIONS = setOf("vhf-clinical", "vhf-care", "vhf-laboratory")
+
+/** Mpox case form sections a contact skips (the form hides them for Type of case = Contact). */
+private val MPOX_CONTACT_SKIPPED_SECTIONS = setOf("mpox-clinical", "mpox-care")

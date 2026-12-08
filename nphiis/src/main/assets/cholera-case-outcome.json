@@ -1,0 +1,345 @@
+{
+  "resourceType": "Questionnaire",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/4.0/StructureDefinition/Questionnaire"
+    ]
+  },
+  "title": "Cholera Case Outcome",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "clinical_care_cholera",
+      "code": [
+        {
+          "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+          "code": "clinical_care_cholera",
+          "display": "Clinical Care & Treatment (Cholera)"
+        }
+      ],
+      "text": "Case Outcome",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "outcome_of_case",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "outcome_of_case",
+              "display": "clinical_care_cholera"
+            }
+          ],
+          "text": "Outcome",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "alive",
+                "display": "Alive"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "dead",
+                "display": "Dead"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "required": true
+        },
+        {
+          "linkId": "date_of_death",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "date_of_death",
+              "display": "clinical_care_cholera"
+            }
+          ],
+          "text": "Date of death",
+          "type": "date",
+          "extension": [
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Cannot be a date in the future"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "yyyy-mm-dd"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDate": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/cqf-calculatedValue",
+                    "valueExpression": {
+                      "language": "text/fhirpath",
+                      "expression": "today()"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-constraint",
+              "extension": [
+                {
+                  "url": "key",
+                  "valueId": "date_of_death-not-before-date_of_onset"
+                },
+                {
+                  "url": "requirements",
+                  "valueString": "Date of death cannot be before the date of onset"
+                },
+                {
+                  "url": "severity",
+                  "valueCode": "error"
+                },
+                {
+                  "url": "expression",
+                  "valueString": "%resource.descendants().where(linkId='date_of_onset').answer.value.empty() or %context.answer.value >= %resource.descendants().where(linkId='date_of_onset').answer.value"
+                },
+                {
+                  "url": "human",
+                  "valueString": "Date of death cannot be before the date of onset"
+                },
+                {
+                  "url": "location",
+                  "valueString": "date_of_onset"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "outcome_of_case",
+              "operator": "=",
+              "answerCoding": {
+                "code": "dead",
+                "display": "Dead"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "place_of_death",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "place_of_death",
+              "display": "clinical_care_cholera"
+            }
+          ],
+          "text": "Place of death",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "health-facility",
+                "display": "Health facility"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "community",
+                "display": "Community"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "outcome_of_case",
+              "operator": "=",
+              "answerCoding": {
+                "code": "dead",
+                "display": "Dead"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "status_of_case",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "status_of_case",
+              "display": "clinical_care_cholera"
+            }
+          ],
+          "text": "Status",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "under-treatment",
+                "display": "Under treatment"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "discharged",
+                "display": "Discharged"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "absconded",
+                "display": "Absconded"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "referred",
+                "display": "Referred"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "home-isolation",
+                "display": "Home isolation"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "outcome_of_case",
+              "operator": "=",
+              "answerCoding": {
+                "code": "alive",
+                "display": "Alive"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "date_of_discharge",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "date_of_discharge",
+              "display": "clinical_care_cholera"
+            }
+          ],
+          "text": "Date of discharge",
+          "type": "date",
+          "extension": [
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Cannot be a date in the future"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "yyyy-mm-dd"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDate": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/cqf-calculatedValue",
+                    "valueExpression": {
+                      "language": "text/fhirpath",
+                      "expression": "today()"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-constraint",
+              "extension": [
+                {
+                  "url": "key",
+                  "valueId": "date_of_discharge-not-before-date_of_admission"
+                },
+                {
+                  "url": "requirements",
+                  "valueString": "Date of discharge cannot be before the date of admission"
+                },
+                {
+                  "url": "severity",
+                  "valueCode": "error"
+                },
+                {
+                  "url": "expression",
+                  "valueString": "%resource.descendants().where(linkId='date_of_admission').answer.value.empty() or %context.answer.value >= %resource.descendants().where(linkId='date_of_admission').answer.value"
+                },
+                {
+                  "url": "human",
+                  "valueString": "Date of discharge cannot be before the date of admission"
+                },
+                {
+                  "url": "location",
+                  "valueString": "date_of_admission"
+                }
+              ]
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "status_of_case",
+              "operator": "=",
+              "answerCoding": {
+                "code": "discharged",
+                "display": "Discharged"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

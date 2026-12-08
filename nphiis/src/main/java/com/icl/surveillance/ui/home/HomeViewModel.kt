@@ -105,6 +105,24 @@ class HomeViewModel(application: Application, private val state: SavedStateHandl
             R.string.fvd_alert, HomeViewModel.ADAM_STAGE, 80
         ),
 
+        // Mpox case investigation (Data Dictionary Mpox), with contacts' daily follow up.
+        MPOX_CASE(
+            R.drawable.searching,
+            R.string.mpox_case, HomeViewModel.ADAM_STAGE, 54
+        ),
+
+        // Cholera case investigation (Data Dictionary Cholera Outbreak).
+        CHOLERA_CASE(
+            R.drawable.searching,
+            R.string.cholera_case, HomeViewModel.ADAM_STAGE, 55
+        ),
+
+        // County Mpox preparedness assessment (EOC readiness).
+        MPOX_PREPAREDNESS(
+            R.drawable.searching,
+            R.string.mpox_preparedness, HomeViewModel.EOC_STAGE, 82
+        ),
+
         // Emergency Operations Centre: Watch Log Tool (PHEOC call log).
         WATCH_LOG(
             R.drawable.searching,

@@ -105,14 +105,14 @@ object FormResponseFit {
                 value.takeIf { it is Coding || it is StringType }
             QuestionnaireItemType.DATE -> when (value) {
                 is DateType -> value
-                is DateTimeType -> DateType(value.valueAsString.take(10))
+                is DateTimeType -> value.valueAsString?.let { DateType(it.take(10)) }
                 else -> text?.takeIf { it.length >= 10 }?.let { runCatching { DateType(it.take(10)) }.getOrNull() }
-            }
+            }?.takeIf { it.value != null }
             QuestionnaireItemType.DATETIME -> when (value) {
                 is DateTimeType -> value
                 is DateType -> DateTimeType(value.valueAsString)
                 else -> text?.let { runCatching { DateTimeType(it) }.getOrNull() }
-            }
+            }?.takeIf { it.value != null } // an empty date can't be stored or indexed
             QuestionnaireItemType.INTEGER -> when (value) {
                 is IntegerType -> value
                 else -> text?.toBigDecimalOrNull()?.toInt()?.let { IntegerType(it) }

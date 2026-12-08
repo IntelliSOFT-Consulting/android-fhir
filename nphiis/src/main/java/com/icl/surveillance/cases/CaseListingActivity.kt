@@ -641,6 +641,7 @@ class CaseListingActivity : AppCompatActivity() {
                 CaseSlugs.RUMOR,
                 CaseSlugs.VL, CaseSlugs.VHF, CaseSlugs.MPOX_TALLY_SHEET,
                 CaseSlugs.AFP, CaseSlugs.ALERT_LOG, CaseSlugs.EVD_SNAPSHOT, CaseSlugs.FVD_ALERT, CaseSlugs.WATCH_LOG,
+                CaseSlugs.MPOX_CASE, CaseSlugs.MPOX_PREPAREDNESS, CaseSlugs.CHOLERA_CASE,
                 CaseSlugs.RCCE -> {
                     startActivity(activityIntent)
                 }

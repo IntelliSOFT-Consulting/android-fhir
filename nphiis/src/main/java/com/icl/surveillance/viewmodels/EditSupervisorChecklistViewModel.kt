@@ -405,6 +405,16 @@ class EditSupervisorChecklistViewModel(
                     )
                 }.onFailure { Timber.e(it, "Failed to update the specimen after editing") }
             }
+            if (questionnaire == FormFields.CholeraCase.FORM || questionnaire == FormFields.CholeraCase.LAB_FORM) {
+                // Cholera: the RDT and lab results as reports on the case's specimen (as for VHF).
+                runCatching {
+                    val recordId = original.encounter?.referenceElement?.idPart ?: return@runCatching
+                    val caseEncounterId = if (questionnaire == FormFields.CholeraCase.FORM) recordId
+                        else fhirEngine.get<org.hl7.fhir.r4.model.Encounter>(recordId)
+                            .partOf?.referenceElement?.idPart ?: return@runCatching
+                    com.icl.surveillance.fhir.forms.CholeraLabReports.sync(fhirEngine, patientId, caseEncounterId)
+                }.onFailure { Timber.e(it, "Failed to update the cholera lab reports after editing") }
+            }
     }
 
     /**
@@ -493,6 +503,12 @@ class EditSupervisorChecklistViewModel(
             val patient = fhirEngine.get<Patient>(patientId)
             patient.name = mutableListOf(com.icl.surveillance.fhir.forms.FvdAlerts.nameOf(answers))
             PatientMapper.applySex(patient, answers.answerOf(FormFields.Person.SEX))
+            LocalWins.update(fhirEngine, patient)
+            return
+        }
+        if (questionnaire == FormFields.CholeraCase.FORM) {
+            val patient = fhirEngine.get<Patient>(patientId)
+            com.icl.surveillance.fhir.forms.CholeraCases.applyPatient(patient, answers)
             LocalWins.update(fhirEngine, patient)
             return
         }
@@ -653,6 +669,8 @@ class EditSupervisorChecklistViewModel(
             FormFields.AlertLog.BACKUP_FORM,
             FormFields.Measles.CASE_FORM,
             FormFields.Afp.CASE_FORM,
+            FormFields.MpoxCase.FORM,
+            FormFields.CholeraCase.FORM,
         )
 
         /**
@@ -678,6 +696,7 @@ class EditSupervisorChecklistViewModel(
             "mpox-register.json" to PERSON,
             "vhf-case.json" to PERSON.copy(middleName = null),
             "vhf-contact.json" to PERSON.copy(middleName = null),
+            FormFields.MpoxCase.FORM to PERSON.copy(middleName = null),
             FormFields.AlertLog.BACKUP_FORM to PERSON.copy(middleName = null),
             "afp-case.json" to PERSON.copy(nameOrder = PatientMapper.NameOrder.FIRST_AS_FAMILY),
             "vl-case.json" to PatientFields(

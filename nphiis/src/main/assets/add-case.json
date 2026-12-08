@@ -1202,6 +1202,28 @@
                 "code": "Rural",
                 "display": "Rural"
               }
+            },
+            {
+              "valueCoding": {
+                "code": "Other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "residence-other",
+          "text": "Other type of residence (specify)",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "residence",
+              "operator": "=",
+              "answerCoding": {
+                "code": "Other",
+                "display": "Other (specify)"
+              }
             }
           ]
         },

@@ -2,6 +2,7 @@ package com.icl.surveillance.ui.patients.custom
 
 import android.graphics.Typeface
 import com.icl.surveillance.utils.DisplayFormat
+import com.icl.surveillance.utils.FormatterClass
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -127,6 +128,18 @@ class GroupFragment : Fragment() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
+    /**
+     * Mpox forms: a conditional question with a saved answer is shown even when its condition is
+     * not on this page or has several alternatives (an edit removes the answers it hides).
+     */
+    private val showsAnsweredConditionals: Boolean by lazy {
+        FormatterClass().getSharedPref("latestEncounter", requireContext()) in setOf(
+            com.icl.surveillance.fhir.forms.CaseSlugs.MPOX_CASE,
+            com.icl.surveillance.fhir.forms.CaseSlugs.MPOX_PREPAREDNESS,
+            com.icl.surveillance.fhir.forms.CaseSlugs.CHOLERA_CASE,
+        )
+    }
+
     private fun addChildItems() {
         val role = group.items.find {
             it.linkId == "user_role"
@@ -141,7 +154,7 @@ class GroupFragment : Fragment() {
                     show = checkIfParentAnswerMatches(
                         item.parentOperator,
                         item.parentLink, item.parentResponse, group.items
-                    )
+                    ) || (showsAnsweredConditionals && !item.value.isNullOrBlank())
                 }
 
                 if (role != null) {

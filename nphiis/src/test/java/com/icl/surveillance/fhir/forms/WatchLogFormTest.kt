@@ -85,6 +85,17 @@ class WatchLogFormTest {
     }
 
     @Test
+    fun `a page that would be empty is skipped as a whole`() {
+        // Triage only for non-signals (a signal is always High); location not for a flash or wrong number.
+        assertEquals(listOf("No"), item("wl-triage").enableWhen.map { it.answerCoding.display })
+        assertEquals(2, item("wl-location").enableWhen.size)
+        form.item.forEach { page ->
+            // Every page has a question that shows whenever the page does.
+            assertTrue(page.linkId, page.item.any { it.type != Questionnaire.QuestionnaireItemType.DISPLAY && !it.hasEnableWhen() })
+        }
+    }
+
+    @Test
     fun `serials are numbered per device and day`() {
         val serial = WatchLogs.serial(LocalDate.of(2026, 11, 30), "a1b2", 7)
         assertEquals("PHEOC-20261130-A1B2-0007", serial)

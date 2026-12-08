@@ -80,11 +80,14 @@
     <string name="vl_form">Visceral Leishmaniasis Case Management Form</string>
     <string name="adam">Outbreak Response Module (ORM)</string>
     <string name="vhf_form">Viral Hemorrhagic Fever (VHF)</string>
-    <string name="trainings">VHF Training</string>
+    <string name="trainings">VHF Training ONLY</string>
     <string name="alert_log">Alert Triage</string>
     <string name="eoc">Emergency Operations Centre (EOC)</string>
     <string name="fvd_alert">Alert Management</string>
     <string name="watch_log">Watch Log Tool</string>
+    <string name="mpox_case">Mpox Case Investigation</string>
+    <string name="cholera_case">Cholera Case Investigation</string>
+    <string name="mpox_preparedness">Mpox Preparedness Assessment</string>
     <string name="evd_snapshot">EVD Daily Snapshot</string>
     <string name="no_itd_laboratory_results_available">No ITD Lab Information available</string>
     <string name="title_activity_landing">LandingActivity</string>

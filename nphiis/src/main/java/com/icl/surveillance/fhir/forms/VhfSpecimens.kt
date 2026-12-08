@@ -59,6 +59,8 @@ object VhfSpecimens {
             FormFields.AlertLog.BACKUP_FORM -> listOfNotNull(sampleFromAlertForm(answers))
             FormFields.Measles.CASE_FORM -> samplesFromMeaslesForm(answers)
             FormFields.Afp.CASE_FORM -> samplesFromAfpForm(answers)
+            FormFields.MpoxCase.FORM -> listOfNotNull(MpoxCases.sampleFromCaseForm(answers))
+            FormFields.CholeraCase.FORM -> listOfNotNull(CholeraCases.sampleFromCaseForm(answers))
             else -> emptyList()
         }
 
@@ -254,7 +256,10 @@ object VhfSpecimens {
 
     /** Notes the app writes from the form; any other note was added by the lab. */
     private fun isAppNote(text: String) =
-        listOf(LEGACY_SENT_NOTE, TISSUE_NOTE, TRANSPORT_NOTE).any { text.startsWith(it) }
+        listOf(
+            LEGACY_SENT_NOTE, TISSUE_NOTE, TRANSPORT_NOTE, MpoxCases.TESTS_NOTE,
+            CholeraCases.TRANSPORT_NOTE, CholeraCases.FORM_SPECIMEN_ID_NOTE,
+        ).any { text.startsWith(it) }
 
     enum class Result(val label: String) {
         POSITIVE("Positive"),

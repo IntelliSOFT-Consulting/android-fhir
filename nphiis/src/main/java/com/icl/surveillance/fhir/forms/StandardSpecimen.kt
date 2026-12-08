@@ -47,6 +47,10 @@ object StandardSpecimen {
         "csf" to ("CSF" to "Cerebral spinal fluid"),
         "skin lesion" to ("LES" to "Lesion"),
         "swab" to ("SWAB" to "Swab"),
+        // Mpox case form sample types.
+        "lesion swab (roof or fluid)" to ("LES" to "Lesion"),
+        "lesion crust / scab" to ("LES" to "Lesion"),
+        "blood (edta)" to ("BLD" to "Whole blood"),
     )
 
     /**

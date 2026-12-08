@@ -197,7 +197,7 @@ class ChildFragment : Fragment() {
                 )
             }
 
-            20, 50, 51, 52, 53, 80, 81 -> { // VL, VHF, Trainings (VHF), Alert triage, EVD snapshot, FVD alert, Watch Log: "Add new" + "List"
+            20, 50, 51, 52, 53, 54, 55, 80, 81, 82 -> { // VL, VHF, Trainings (VHF), Alert triage, EVD snapshot, Mpox case, Cholera case, FVD alert, Watch Log, Mpox preparedness: "Add new" + "List"
                 val bundle =
                     Bundle().apply { putString(QUESTIONNAIRE_FILE_PATH_KEY, "add-case.json") }
 

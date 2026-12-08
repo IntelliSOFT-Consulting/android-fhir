@@ -399,6 +399,14 @@ class ScreenerViewModel(application: Application, private val state: SavedStateH
                         practitionerId
                     )
                 }
+                // Cholera lab results: also as reports on the case's specimen (as for VHF).
+                if (title == FormFields.CholeraCase.LAB_TITLE) {
+                    runCatching {
+                        com.icl.surveillance.fhir.forms.CholeraLabReports.sync(
+                            fhirEngine, patientId, encounter, labAnswers = extractedAnswers,
+                        )
+                    }.onFailure { Timber.tag("SPECIMEN").e(it, "Could not link the cholera lab results") }
+                }
                 // VHF case outcome: also onto the case record (answers, case form, Patient).
                 if (title == FormFields.Vhf.CASE_OUTCOME_TITLE) {
                     VhfCaseOutcome.applyToCase(

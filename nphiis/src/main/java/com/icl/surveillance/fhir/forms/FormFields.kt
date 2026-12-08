@@ -36,10 +36,19 @@ object CaseTypes {
     /** EOC: Watch Log Tool, the PHEOC call log (PHEOC-SOP-CALL-001). */
     const val WATCH_LOG = "Watch Log"
 
+    /** ADaM: Mpox case investigation (Data Dictionary Mpox), with contacts' daily follow up. */
+    const val MPOX_CASE = "Mpox Case Investigation"
+
+    /** EOC: county Mpox preparedness assessment (Data Dictionary MPox Preparedness Assessment). */
+    const val MPOX_PREPAREDNESS = "Mpox Preparedness Assessment"
+
+    /** Outbreak Response: cholera case investigation (Data Dictionary Cholera Outbreak). */
+    const val CHOLERA_CASE = "Cholera Case Investigation"
+
     /** Modules whose submissions create a case (Patient + Encounter) and appear in case lists. */
     val CASE_LISTED = listOf(
         MEASLES, AFP, VL, VHF, MOH_505, MPOX_INFORMATION, RCCE_COMMUNITY, RCCE_COUNTY, ALERT_LOG,
-        EVD_SNAPSHOT, FVD_ALERT, WATCH_LOG,
+        EVD_SNAPSHOT, FVD_ALERT, WATCH_LOG, MPOX_CASE, MPOX_PREPAREDNESS, CHOLERA_CASE,
     )
 }
 
@@ -76,6 +85,9 @@ object CaseSlugs {
     const val EVD_SNAPSHOT = "evd-daily-snapshot"
     const val FVD_ALERT = "fvd-alert-notification"
     const val WATCH_LOG = "watch-log"
+    const val MPOX_CASE = "mpox-case-investigation"
+    const val MPOX_PREPAREDNESS = "mpox-preparedness-assessment"
+    const val CHOLERA_CASE = "cholera-case-investigation"
 
     /** List-screen key covering both RCCE forms. */
     const val RCCE = "rcce"
@@ -482,6 +494,165 @@ object FormFields {
             RELAPSE_FORM to RELAPSE_TITLE,
             CLEARANCE_FORM to CLEARANCE_TITLE,
         )
+    }
+
+    /**
+     * Mpox case investigation (mpox-case.json), from the Mpox data dictionary. Name, sex, date of
+     * birth, residence and onset reuse [Person], [Residence] and [EVENT_DATE].
+     */
+    object MpoxCase {
+        const val FORM = "mpox-case.json"
+        const val TITLE = "Edit Mpox Case"
+        const val INVESTIGATION_DATE = "mpox-investigation-date"
+        const val CASE_TYPE = "mpox-case-type"
+        const val CASE_TYPE_CONTACT = "Contact"
+        const val NATIONAL_ID = "mpox-national-id"
+        const val PHONE = "mpox-phone"
+        const val NEXT_OF_KIN = "mpox-next-of-kin"
+        const val NEXT_OF_KIN_PHONE = "mpox-next-of-kin-phone"
+        const val CONTACT_DATE = "mpox-contact-date"
+        const val OUTCOME = "mpox-outcome"
+
+        /**
+         * Laboratory (specimen collection), as for VHF: saving the form creates a Specimen; its
+         * results come from the laboratory as reports on it (see VhfSpecimens), not from a form.
+         */
+        const val SAMPLE_COLLECTED = "mpox-sample-collected"
+        const val SAMPLE_TYPE = "mpox-sample-type"
+        const val SAMPLE_TYPE_OTHER = "mpox-sample-type-other"
+        const val COLLECTION_DATE = "mpox-collection-date"
+        const val SENT_DATE = "mpox-sent-date"
+        const val LAB_TESTS = "mpox-lab-tests"
+        const val LAB_TESTS_OTHER = "mpox-lab-tests-other"
+
+        /** A contact's daily follow up: one child record per day (days 0 to 21). */
+        const val FOLLOW_UP_FORM = "mpox-contact-follow-up.json"
+        const val FOLLOW_UP_TITLE = "Mpox Contact Follow Up"
+        const val FOLLOW_UP_DAY = "mpox-follow-up-day"
+        const val FOLLOW_UP_DATE = "mpox-follow-up-date"
+        const val FOLLOW_UP_SYMPTOMATIC = "mpox-follow-up-symptomatic"
+        const val FOLLOW_UP_WINDOW_DAYS = 21
+
+        /** The answers the case list row shows (lab result and classification come from the specimens). */
+        val LIST_CODES = listOf(CASE_TYPE)
+    }
+
+    /**
+     * Cholera case investigation, from the Cholera Outbreak data dictionary, split as for the
+     * other ORM diseases: the case investigation form (CIF, cholera-case.json) filled when the case
+     * is registered, and laboratory results and case outcome forms filled later, each saved as a
+     * child record of the case (Laboratory and Outcome tabs of the case summary).
+     *
+     * In all three forms
+     * each question's linkId is the dictionary's Field Name, and its Questionnaire item code
+     * carries the Field Name too. The reporting site and the residence county / sub-county / ward
+     * are the app's location questions ([ReportingSite], [Residence]) so the case is filed and
+     * filtered like every other case.
+     */
+    object CholeraCase {
+        const val FORM = "cholera-case.json"
+        const val TITLE = "Edit Cholera Case"
+
+        /** Laboratory results: culture, serotyping, AST, preliminary and final results, classification. */
+        const val LAB_FORM = "cholera-lab-results.json"
+        const val LAB_TITLE = "Cholera Lab Information"
+
+        /** Case outcome: alive / dead, status of case, dates of death and discharge. */
+        const val OUTCOME_FORM = "cholera-case-outcome.json"
+        const val OUTCOME_TITLE = "Cholera Case Outcome"
+
+        const val DISEASE = "disease"
+        const val OUTBREAK_EVENT = "outbreak_event_id"
+        const val INVESTIGATION_DATE = "date_of_investigation"
+        const val INVESTIGATION_LOCATION = "location_of_investigation"
+        const val CASE_TYPE = "type_of_case"
+        const val CASE_TYPE_SUSPECTED = "Suspected"
+        const val CASE_TYPE_CONFIRMED = "Confirmed"
+        const val CASE_TYPE_EPI_LINKED = "Epidemiologically linked"
+
+        // Demographics.
+        const val FAMILY_NAME = "family"
+        const val GIVEN_NAMES = "given"
+        const val NATIONAL_ID = "national_id"
+        const val SEX = "sex"
+        /** Not in the dictionary: Known shows the date of birth, Unknown the estimated age. */
+        const val DOB_KNOWN = "date_of_birth_known"
+        const val DATE_OF_BIRTH = "date_of_birth"
+        const val AGE_YEARS = "age_years"
+        const val PHONE = "phone_number"
+        const val GUARDIAN_NAME = "name_of_guardian"
+        const val GUARDIAN_PHONE = "guardian_phone_number"
+
+        // Clinical information and care.
+        const val LEVEL_OF_HYDRATION = "level_of_hydration"
+        const val ONSET_DATE = "date_of_onset"
+        const val ONSET_EPI_WEEK = "onset_epi_week"
+        const val TREATMENT_PLAN = "treatment_plan"
+        const val IV_FLUIDS_GIVEN = "iv_fluids_given"
+        const val IV_FLUID_TYPE = "iv_fluid_type"
+        const val OUTCOME = "outcome_of_case"
+
+        /** Repeating group: one entry per household contact. */
+        const val HOUSEHOLD_CONTACT = "household_contact"
+
+        // Laboratory.
+        const val RDT_RESULT = "cholera_rdt_result"
+        const val CULTURE_RESULT = "cholera_culture_result"
+        const val SAMPLE_COLLECTED = "sample_collected"
+
+        // Specimen collection (CIF): saved as a standard Specimen, as for VHF cases (see CholeraCases).
+        /** "Type of sample", with Other (specify); [SAMPLE_TYPE_ALT] is the dictionary's second type question. */
+        const val SAMPLE_TYPE = "type_of_sample"
+        const val SAMPLE_TYPE_OTHER = "type_of_sample_other"
+        const val SAMPLE_TYPE_ALT = "cholera_sample_type"
+        const val SPECIMEN_ID = "specimen_id"
+        const val COLLECTION_DATE = "date_of_collection"
+        const val TRANSPORT_MEDIUM = "cholera_transport_medium"
+        const val LAB_TESTS = "laboratory_tests"
+        const val LAB_TESTS_OTHER = "laboratory_tests_other"
+
+        // Lab results form: saved also as DiagnosticReports on the case's specimen (see CholeraLabReports).
+        const val SEROGROUP = "cholera_serogroup"
+        const val SEROTYPE = "cholera_serotype"
+        const val PRELIMINARY_RESULT = "preliminary_laboratory_result"
+        const val PRELIMINARY_DATE = "date_of_preliminary_result"
+        const val PRELIMINARY_NARRATION = "preliminary_laboratory_result_narration"
+        const val PRELIMINARY_FACILITY = "preliminary_laboratory_facility"
+        const val FINAL_RESULT = "final_laboratory_result"
+        const val FINAL_DATE = "date_of_final_laboratory_result"
+        const val FINAL_NARRATION = "final_laboratory_result_narration"
+        const val FINAL_FACILITY = "final_laboratory_facility"
+        const val FINAL_CLASSIFICATION = "final_classification"
+
+        /** The CIF answers the case list row shows (lab results come from the lab form). */
+        val LIST_CODES = listOf(CASE_TYPE, INVESTIGATION_DATE, ONSET_DATE, RDT_RESULT)
+
+        /** CIF questions (required in the data dictionary and read by the app). */
+        val REQUIRED = listOf(
+            DISEASE, OUTBREAK_EVENT, INVESTIGATION_DATE, INVESTIGATION_LOCATION, CASE_TYPE,
+            FAMILY_NAME, GIVEN_NAMES, SEX, AGE_YEARS, PHONE, GUARDIAN_NAME, GUARDIAN_PHONE,
+            LEVEL_OF_HYDRATION, ONSET_DATE, TREATMENT_PLAN, SAMPLE_COLLECTED,
+        )
+
+        /** Lab form questions read by the app (the final classification is required). */
+        val LAB_CODES = listOf(CULTURE_RESULT, PRELIMINARY_RESULT, FINAL_RESULT, FINAL_CLASSIFICATION)
+        val LAB_REQUIRED = listOf(FINAL_CLASSIFICATION)
+
+        /** Outcome form questions (the outcome is required). */
+        val OUTCOME_REQUIRED = listOf(OUTCOME)
+    }
+
+    /**
+     * MPox preparedness assessment (mpox-preparedness.json): one county's readiness, from the MPox
+     * Preparedness Assessment data dictionary. The questions have short linkIds; each keeps its
+     * dictionary field name as its Questionnaire item code (see MpoxPreparedness for the score).
+     */
+    object MpoxPreparedness {
+        const val FORM = "mpox-preparedness.json"
+        const val TITLE = "Edit Preparedness Assessment"
+        const val DATE = "mpp-date"
+        const val CONFIRMED_CASE = "mpp-confirmed-case"
+        const val SURVEILLANCE_REPORTING_RATE = "mpp-surv-10"
     }
 
     object MpoxRegister {

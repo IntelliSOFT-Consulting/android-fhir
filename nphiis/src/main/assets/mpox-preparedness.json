@@ -1,0 +1,4340 @@
+{
+  "resourceType": "Questionnaire",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/4.0/StructureDefinition/Questionnaire"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext",
+            "code": "patient"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "patientCountyName",
+        "language": "text/fhirpath",
+        "expression": "%resource.descendants().where(linkId='a4-county').answer.value.reference"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "patientSubCountyName",
+        "language": "text/fhirpath",
+        "expression": "%resource.descendants().where(linkId='a3-sub-county').answer.value.reference"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-entryMode",
+      "valueCode": "prior-edit"
+    }
+  ],
+  "title": "MPox Preparedness Assessment",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "151479012557",
+      "text": "MPox Preparedness Assessment",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "a4-county",
+          "text": "County",
+          "type": "reference",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-answerExpression",
+              "valueExpression": {
+                "language": "application/x-fhir-query",
+                "expression": "Location?partof=Location/0&_sort=name"
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-choiceColumn",
+              "extension": [
+                {
+                  "url": "path",
+                  "valueString": "name"
+                },
+                {
+                  "url": "forDisplay",
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "county",
+              "display": "mpox_preparedness_assessment"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-date",
+          "text": "Date of entry",
+          "type": "date",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Cannot be a date in the future"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "yyyy-mm-dd"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDate": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/cqf-calculatedValue",
+                    "valueExpression": {
+                      "language": "text/fhirpath",
+                      "expression": "today()"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "date_of_entry",
+              "display": "mpox_preparedness_assessment"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-confirmed-case",
+          "text": "Is there a confirmed case of MPox disease in your county?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_confirmed_case_of_mpox_disease_in_your_county",
+              "display": "mpox_preparedness_assessment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-laboratory",
+      "text": "Laboratory",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-lab-1",
+          "text": "Is there at least a functional Laboratory in existence with molecular biology capacity for MPox disease diagnosis using PCR/RT-PCR in existence in the county?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_at_least_a_functional_laboratory_in_existence_with_molecular_biology_capacity_for_mpox_disease_diagnosis_using_pcr_rt_pcr_in_existence_in_the_county",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-2",
+          "text": "Is the Laboratory (or accessible referral lab in the region) able to differentiate between Clade 1 and Clade 2 MPox?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_the_laboratory_or_accessible_referral_lab_in_the_region_able_to_differentiate_between_clade_1_and_clade_2_mpox",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-3",
+          "text": "Is there in existence a local transport mechanism, consumables and logistics for transport of specimen samples from communities and health facilities to the National reference lab (NPHLs)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_a_local_transport_mechanism_consumables_and_logistics_for_transport_of_specimen_samples_from_communities_and_health_facilities_to_the_national_reference_lab_nphls",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-4",
+          "text": "Are there trained personnel with IATA certification for packaging & shipping suspect samples?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_trained_personnel_with_iata_certification_for_packaging_and_shipping_suspect_samples",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-5",
+          "text": "Are there County Laboratory personnel trained on safety procedures and IPC for specimen collection, triple packaging and labelling?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_county_laboratory_personnel_trained_on_safety_procedures_and_ipc_for_specimen_collection_triple_packaging_and_labelling",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-6",
+          "text": "Is there PCR reagents (probes, primers and reagents) for MPox disease detection within expiry date and sufficient for atleast the first 100 tests?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_pcr_reagents_probes__primers_and_reagents_for_mpox_disease_detection_within_expiry_date_and_sufficient_for_atleast_the_first_100_tests",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-7",
+          "text": "Are there appropriate biosafety equipment (Class III BSC or glove box/tent etc.) available to process the first 100 specimens received as above?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_appropriate_biosafety_equipment_class_iii_bsc_or_glove_box_tent_etc_available_to_process_the_first_100_specimens_received_as_above",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-8",
+          "text": "Have HCWs and lab workers been trained on correct sample type collection (lesions and crusts instead of serum)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "have_hcws_and_lab_workers_been_trained_on_correct_sample_type_collection_lesions_and_crusts_instead_of_serum",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-lab-comment",
+          "text": "Comment",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comment",
+              "display": "mpox_preparedness_laboratory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-ipc",
+      "text": "IPC",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-ipc-1",
+          "text": "Is there an IPC Committee including an IPC focal person established with clear roles and responsibilities at national and subnational level to prepare for and manage monkey pox?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_an_ipc_committee_including_an_ipc_focal_person_established_with_clear_roles_and_responsibilities_at_national_and_subnational_level_to_prepare_for_and_manage_monkey_pox",
+              "display": "mpox_preparedness_ipc"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ipc-2",
+          "text": "Has the IPC Committee updated, adapted and disseminated IPC guidelines and SoPs for MPox disease at Sub County level, facility level (private and public) and community settings?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "has_the_ipc_committee_updated__adapted_and_disseminated_ipc_guidelines_and_sops_for_mpox_disease_at_sub_county_level_facility_level_private_and_public_and_community_settings",
+              "display": "mpox_preparedness_ipc"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ipc-3",
+          "text": "Is there a HCW Infection surveillance system in place for tracking health workers infection?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_hcw_infection_surveillance_system_in_place_for_tracking_health_workers_infection",
+              "display": "mpox_preparedness_ipc"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ipc-4",
+          "text": "Are essential IPC materials (including PPE, alcohol based hand rub, soap/disinfectant, waste management bins and bags) available and prepositioned at sub county level in collaboration with DDSR?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_essential_ipc_materials_including_ppe__alcohol_based_hand_rub_soap_disinfectant_waste_management_bins_and_bags_available_and_prepositioned_at_sub_county_level_in_collaboration_with_ddsr",
+              "display": "mpox_preparedness_ipc"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ipc-comment",
+          "text": "Comment",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comment",
+              "display": "mpox_preparedness_ipc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-case-management",
+      "text": "Case Management",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-cm-1",
+          "text": "Is there in existence atleast one designated treatment centre for MPox disease, fit for purpose and strategically located for ease of access?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_atleast_one_designated_treatment_centre_for_mpox_disease_fit_for_purpose_and_strategically_located_for_ease_of_access",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-2",
+          "text": "Is there in existence clearly identified and documented referral protocols and transport mechanisms for severe MPox disease cases to designated treatment centres?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_clearly_identified_and_documented_referral_protocols_and_transport_mechanisms_for_severe_mpox_disease_cases_to_designated_treatment_centres",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-3",
+          "text": "Is there in existence psychosocial services for patients with MPox disease and caregivers are available and accessible?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_psychosocial_services_for_patients_with_mpox_disease_and_caregivers_are_available_and_accessible",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-4",
+          "text": "Are there hospital wards that can be rapidly converted into treatment units for MPox disease patients at high risk of complications and severe cases mapped in the event of case surge?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_hospital_wards_that_can_be_rapidly_converted_into_treatment_units_for_mpox_disease_patients_at_high_risk_of_complications_and_severe_cases_mapped_in_the_event_of_case_surge",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-5",
+          "text": "Is there in existence a case management team trained in the WHO Clinical MPox disease platform for clinical care including standardized data collection and to be trained on CORE protocol for MPox disease trials when available?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_a_case_management_team_trained_in_the_who_clinical_mpox_disease_platform_for_clinical_care_including_standardized_data_collection_and_to_be_trained_on_core_protocol_for_mpox_disease_trials_when_available",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-6",
+          "text": "Is there in existence trained HCWS to clinically suspect, detect/identify, confirm and manage clinically, and distinguish from other pox and/ or herpes viruses, and manage co-infections?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_trained_hcws_to_clinically_suspect_detect_identify_confirm_and_manage_clinically_and_distinguish_from_other_pox_and_or_herpes_viruses_and_manage_co_infections",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-7",
+          "text": "Is there in existence standard case definition and guidelines (Revised and updated, interim rapid response guidance)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_standard_case_definition_and_guidelines_revised_and_updated_interim_rapid_response_guidance",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-8",
+          "text": "Is there in existence standard screening tools (adapted from Interim guidance)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_standard_screening_tools_adapted_from_interim_guidance",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-9",
+          "text": "Are medical countermeasures available in county?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_medical_countermeasures_available_in_county",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-10",
+          "text": "Have HIV/AIDS program or sexual health clinics been included in MPox case management guidelines?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "have_hiv_aids_program_or_sexual_health_clinics_been_included_in_mpox_case_management_guidelines",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cm-comment",
+          "text": "Comment",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comment",
+              "display": "mpox_preparedness_case_management"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-surveillance",
+      "text": "Surveillance",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-surv-1",
+          "text": "Is MPox disease included in the county's priority diseases list ?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_mpox_disease_included_in_the_countys_priority_diseases_list",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-2",
+          "text": "Is MPox disease included in the health facility weekly surveillance/ IDSR reporting form?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_mpox_disease_included_in_the_health_facility_weekly_surveillance_idsr_reporting_form",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-3",
+          "text": "Is community case definition for MPox disease developed/ adapted and disseminated to community health workers and the general public?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_community_case_definition_for_mpox_disease_developed_adapted_and_disseminated_to_community_health_workers_and_the_general_public",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-4",
+          "text": "Is MPox disease standard case definitions adapted and disseminated to all health facilities and reporting units?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_mpox_disease_standard_case_definitions_adapted_and_disseminated_to_all_health_facilities_and_reporting_units",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-5",
+          "text": "Is there a functional alert management system (24/7 hotline) available at the County level?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_functional_alert_management_system_24_7_hotline_available_at_the_county_level",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-6",
+          "text": "Is there an event-based surveillance system available at County and sub county levels to capture unusual and/or health events/threats from informal and official sources ?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_an_event_based_surveillance_system_available_at_county_and_sub_county_levels_to_capture_unusual_and_or_health_events_threats_from_informal_and_official_sources",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-7",
+          "text": "Are there reporting tools (case report forms, case investigation forms, line-listing form, contact tracing forms) for MPox disease adapted and disseminated to all sub county and health facilities?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_reporting_tools_case_report_forms_case_investigation_forms_line_listing_form_contact_tracing_forms_for_mpox_disease_adapted_and_disseminated_to_all_sub_county_and_health_facilities",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-8",
+          "text": "Are there multi-disciplinary rapid response teams trained to investigate and respond to highly infectious diseases/ dangerous pathogens and equipped ready for deployment?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_multi_disciplinary_rapid_response_teams_trained_to_investigate_and_respond_to_highly_infectious_diseases_dangerous_pathogens_and_equipped_ready_for_deployment",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-9",
+          "text": "Does the surveillance system have capacity to detect, investigate and mount an effective response within standardized timelines? (eg. IDSR or 7-1-7 metrics)",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "does_the_surveillance_system_have_capacity_to_detect_investigate_and_mount_an_effective_response_within_standardized_timelines",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-10",
+          "text": "Proportion of sub county submitting weekly surveillance reports on time to the next higher level (expressed in estimated percentage)",
+          "type": "integer",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "0 to 100"
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "proportion_of_sub_county_submitting_weekly_surveillance_reports_on_time_to_the_next_higher_level_expressed_in_estimated_percentage",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-surv-11",
+          "text": "Has preparedness and response plans been updated to account for increasing reports of sexual transmission (presenting with genital and anal lesions)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "has_preparedness_and_response_plans_been_updated_to_account_for_increasing_reports_of_sexual_transmission_presenting_with_genital_and_anal_lesions",
+              "display": "mpox_preparedness_surveillance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-case-definitions",
+      "text": "Case Definitions",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-cdef-1",
+          "text": "Are MPox disease standard case definitions adapted and disseminated to all health facilities and reporting units?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_mpox_disease_standard_case_definitions_adapted_and_disseminated_to_all_health_facilities_and_reporting_units",
+              "display": "mpox_preparedness_case_definitions"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cdef-2",
+          "text": "Provide the standard case definition in use in the county",
+          "type": "text",
+          "enableWhen": [
+            {
+              "question": "mpp-cdef-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "mpp-cdef-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            }
+          ],
+          "enableBehavior": "any",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "provide_the_standard_case_definition_in_use_in_the_county",
+              "display": "mpox_preparedness_case_definitions"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cdef-3",
+          "text": "Are MPox disease community case definitions adapted and disseminated to all relevant reporting units?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_mpox_disease_community_case_definitions_adapted_and_disseminated_to_all_relevant_reporting_units",
+              "display": "mpox_preparedness_case_definitions"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cdef-4",
+          "text": "Provide the community case definition in use in the county",
+          "type": "text",
+          "enableWhen": [
+            {
+              "question": "mpp-cdef-3",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "mpp-cdef-3",
+              "operator": "=",
+              "answerCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            }
+          ],
+          "enableBehavior": "any",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "provide_the_community_case_definition_in_use_in_the_county",
+              "display": "mpox_preparedness_case_definitions"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-cdef-5",
+          "text": "Have HIV/AIDS program or sexual health clinics been included in MPox activities and trained in MPox detection (with focus on genital and anal lesions)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "have_hiv_aids_program_or_sexual_health_clinics_been_included_in_mpox_activities_and_trained_in_mpox_detection_with_focus_on_genital_and_anal_lesions",
+              "display": "mpox_preparedness_case_definitions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-reporting-tools",
+      "text": "Reporting Tools",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-tools-1",
+          "text": "Are reporting tools for MPox disease adapted and disseminated to all Sub County and health facilities?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_reporting_tools_for_mpox_disease_adapted_and_disseminated_to_all_sub_county_and_health_facilities",
+              "display": "mpox_preparedness_reporting_tools"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-tools-2",
+          "text": "Case Report Forms",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            }
+          ],
+          "enableBehavior": "any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "case_report_forms",
+              "display": "mpox_preparedness_reporting_tools"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-tools-3",
+          "text": "Case Investigation Forms",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            }
+          ],
+          "enableBehavior": "any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "case_investigation_forms",
+              "display": "mpox_preparedness_reporting_tools"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-tools-4",
+          "text": "Line Listing Form",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            }
+          ],
+          "enableBehavior": "any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "line_listing_form",
+              "display": "mpox_preparedness_reporting_tools"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-tools-5",
+          "text": "Contact Tracing Forms",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "question": "mpp-tools-1",
+              "operator": "=",
+              "answerCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            }
+          ],
+          "enableBehavior": "any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "contact_tracing_forms",
+              "display": "mpox_preparedness_reporting_tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-coordination",
+      "text": "Coordination",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-coord-1",
+          "text": "Is there already established coordination mechanism; (Readiness Focal person and/or IMT) with multisectorial inclusion based on One health approach?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_already_established_coordination_mechanism_readiness_focal_person_and_or_imt_with_multisectorial_inclusion_based_on_one_health_approach",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-2",
+          "text": "Are there available flow charts outlining this coordination mechanism with clear communication lines within IMT/EOC and well disseminated at sub-national levels?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_available_flow_charts_outlining_this_coordination_mechanism_with_clear_communication_lines_within_imt_eoc_and_well_disseminated_at_sub_national_levels",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-3",
+          "text": "County/National contingency plan for MPox disease developed?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "county_national_contingency_plan_for_mpox_disease_developed",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-4",
+          "text": "Is PHEOC activated for MPox disease (to assess, develop, track, and sustain operational readiness) with periodic meeting schedule?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_pheoc_activated_for_mpox_disease_to_assess_develop_track_and_sustain_operational_readiness_with_periodic_meeting_schedule",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-5",
+          "text": "Is there a mapping of capacities, resources and partners for the response?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_mapping_of_capacities_resources_and_partners_for_the_response",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-6",
+          "text": "Is there a mechanism in place to mobilize resources against the County plan?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_mechanism_in_place_to_mobilize_resources_against_the_county_plan",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-7",
+          "text": "Is there Rapid risk assessment and identification of \"at risk\" sub county & vulnerable populations undertaken?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_rapid_risk_assessment_and_identification_of_at_risk_sub_county_and_vulnerable_populations_undertaken",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-8",
+          "text": "Has there been table top drills/SIMEX to assess functionality of MPox disease Preparedness conducted within the last 3-6 months",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "has_there_been_table_top_drills_simex_to_assess_functionality_of_mpox_disease_preparedness_conducted_within_the_last_3_6_months",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-9",
+          "text": "Is there a mechanism in place to coordinate operational research on MPox disease?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_mechanism_in_place_to_coordinate_operational_research_on_mpox_disease",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-10",
+          "text": "Have HIV/AIDS or sexual health services been included trained in MPOX detection?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "have_hiv_aids_or_sexual_health_services_been_included_trained_in_mpox_detection",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-coord-comment",
+          "text": "Comment",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comment",
+              "display": "mpox_preparedness_coordination"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-rcce",
+      "text": "RCCE",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-rcce-1",
+          "text": "Is there County Risk Communication & Community Engagement (RCCE) strategy developed and/or being implemented?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_county_risk_communication_and_community_engagement_rcce_strategy_developed_and_or_being_implemented",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-rcce-2",
+          "text": "Is there a County RCCE co-ordination mechanism established and functional?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_county_rcce_co_ordination_mechanism_established_and_functional",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-rcce-3",
+          "text": "Are there developed Key messages on prevention and control of MPox disease developed, translated into major languages, and disseminated at the community level ?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_developed_key_messages_on_prevention_and_control_of_mpox_disease_developed_translated_into_major_languages_and_disseminated_at_the_community_level",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-rcce-4",
+          "text": "Are there community feedback being collected and incorporated to address communication gaps and RCCE response strategies?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_community_feedback_being_collected_and_incorporated_to_address_communication_gaps_and_rcce_response_strategies",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-rcce-5",
+          "text": "Is there a mechanism for coordinating Partners supporting high-risk groups at the national and subnational levels and are the partners identified and engaged?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_mechanism_for_coordinating_partners_supporting_high_risk_groups_at_the_national_and_subnational_levels_and_are_the_partners_identified_and_engaged",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-rcce-6",
+          "text": "Have vulnerable groups (sex workers, men who have sex with men, HIV/AIDS patients, healthcare workers) been targeted for RCCE?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "have_vulnerable_groups_sex_workers_men_who_have_sex_with_men_hiv_aids_patients_healthcare_workers_been_targeted_for_rcce",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-rcce-comment",
+          "text": "Comments",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comments",
+              "display": "mpox_preparedness_rcce"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-operations",
+      "text": "Operations",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-ops-1",
+          "text": "Is there a developed operations support strategy for rapid response teams that includes secure housing, functional and secure workspaces and equipment, communication capabilities, and transportation for personnel with effective fleet management?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_developed_operations_support_strategy_for_rapid_response_teams_that_includes_secure_housing__functional_and_secure_workspaces_and_equipment_communication_capabilities_and_transportation_for_personnel_with_effective_fleet_management",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-2",
+          "text": "Is there a logistic and operations readiness plan developed in close collaboration with relevant logistic departments of Ministry of Health and collaborates (UN Agencies, iNGO's, NGAO)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_logistic_and_operations_readiness_plan_developed_in_close_collaboration_with_relevant_logistic_departments_of_ministry_of_health_and_collaborates_un_agencies_ngos_ngao",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-3",
+          "text": "Is there an established mechanism for end-to-end, timely and efficient provision of consumables and equipment to support emergency operations: (needs analysis forecasting, procurement, transportation, customs clearance, storage and distribution of these material assets)?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_an_established_mechanism_for_end_to_end_timely_and_efficient_provision_of_consumables_and_equipment_to_support_emergency_operations",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-4",
+          "text": "Is there a developed list of standard MPox disease kit (essential medical supplies, including PPE, genexpert cartridges and equipment ) to be prepositioned at identified levels of the National health system?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_developed_list_of_standard_mpox_disease_kit_essential_medical_supplies__including_ppe_genexpert_cartridges_and_equipment_to_be_prepositioned_at_identified_levels_of_the_national_health_system",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-5",
+          "text": "Are there identified storage and transport capacities for implementation of decentralised approaches to supplies prepositioning as appropriate?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_identified_storage_and_transport_capacities_for_implementation_of_decentralised_approaches_to_supplies_prepositioning_as_appropriate",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-6",
+          "text": "Are there capacity building activities conducted for the MoH and partners involved in logistic aspects in terms of supply management and health logistics?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_capacity_building_activities_conducted_for_the_moh_and_partners_involved_in_logistic_aspects_in_terms_of_supply_management_and_health_logistics",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-7",
+          "text": "Is there a system for continuous county logistics expertise to provide support for readiness activities?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_system_for_continuous_county_logistics_expertise_to_provide_support_for_readiness_activities",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-ops-comment",
+          "text": "Comment",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comment",
+              "display": "mpox_preparedness_operations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-point-of-entry",
+      "text": "Point of Entry",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-poe-1",
+          "text": "Has a sensitization of point of entry officers on the MPox disease situation been conducted?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "has_a_sensitization_of_point_of_entry_officers_on_the_mpox_disease_situation_been_conducted",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-2",
+          "text": "Existence of an updated PoE contingency plan at the designated POEs and other POEs if necessary",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "existence_of_an_updated_poe_contingency_plan_at_the_designated_poes_and_other_poes_if_necessary",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-3",
+          "text": "Are there appropriate medical services at the POE to allow prompt assessment and care for ill travellers?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_appropriate_medical_services_at_the_poe_to_allow_prompt_assessment_and_care_for_ill_travellers",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-4",
+          "text": "Is there in existence updated SOP and systems to refer ill travellers to an appropriate medical facility?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_in_existence_updated_sop_and_systems_to_refer_ill_travellers_to_an_appropriate_medical_facility",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-5",
+          "text": "Is there a multi-sector mechanism between health authorities, transportation authorities, and conveyances and points of entry operators to facilitate international contact tracing ?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_multi_sector_mechanism_between_health_authorities_transportation_authorities_and_conveyances_and_points_of_entry_operators_to_facilitate_international_contact_tracing",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-6",
+          "text": "Are there communication materials on signs and symptoms of MPox disease; infection prevention and control; and on how to seek medical care at designated places, well displayed and disseminated at key POE?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "are_there_communication_materials_on_signs_and_symptoms_of_mpox_disease_infection_prevention_and_control_and_on_how_to_seek_medical_care_at_designated_places_well_displayed_and_disseminated_at_key_poe",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-7",
+          "text": "Does the POE coordination mechanism comply with One Health approach with the inclusion of multiple sectors; public health, veterinary, and wildlife personnel to monitor the movement of known at risk animals and manage the risk of animal-to-human transmission at the point of entry and their travel pathway?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "does_the_poe_coordination_mechanism_comply_with_one_health_approach_with_the_inclusion_of_multiple_sectors_public_health__veterinary_and_wildlife_personnel_to_monitor_the_movement_of_known_at_risk_animals_and_manage_the_risk_of_animal_to_human_transmission_at_the_point_of_entry_and_their_travel_pathway",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-poe-comment",
+          "text": "Comment",
+          "type": "text",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "comment",
+              "display": "mpox_preparedness_point_of_entry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "mpp-section-vaccination",
+      "text": "Vaccination",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "page",
+                "display": "Page"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "mpp-vacc-1",
+          "text": "Is there a developed MPox disease vaccination strategy in County subject to UVIS approval?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "is_there_a_developed_mpox_disease_vaccination_strategy_in_county_subject_to_uvis_approval",
+              "display": "mpox_preparedness_vaccination"
+            }
+          ]
+        },
+        {
+          "linkId": "mpp-vacc-2",
+          "text": "Has refresher trainings of health workers been conducted on vaccine administration, cold chain and logistics, AEFI and surveillance and communication?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "partially",
+                "display": "Partially"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/mpox-preparedness-dictionary",
+              "code": "has_refresher_trainings_of_health_workers_been_conducted_on_vaccine_administration_cold_chain_and_logistics_aefi_and_surveillance_and_communication",
+              "display": "mpox_preparedness_vaccination"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

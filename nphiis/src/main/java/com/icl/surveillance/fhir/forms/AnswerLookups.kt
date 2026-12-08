@@ -53,7 +53,7 @@ fun List<Observation>.latestValueOf(code: String, default: String = ""): String 
             obs.value?.answerText()?.takeIf { it.isNotBlank() }?.let { value ->
                 val time = listOfNotNull(
                     obs.issued?.time,
-                    obs.effectiveDateTimeType?.value?.time.takeIf { obs.hasEffectiveDateTimeType() },
+                    obs.takeIf { it.hasEffectiveDateTimeType() }?.effectiveDateTimeType?.value?.time, // check first: the getter adds an empty date
                     obs.meta.lastUpdated?.time,
                 ).maxOrNull() ?: 0L
                 time to value

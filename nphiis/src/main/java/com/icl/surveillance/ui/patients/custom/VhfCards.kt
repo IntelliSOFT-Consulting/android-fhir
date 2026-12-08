@@ -23,9 +23,9 @@ import com.icl.surveillance.databinding.ItemVhfStatTileBinding
 /** Colour pairs (accent on a light tint) used by the VHF contact cards. */
 enum class CardTone(@ColorRes val accent: Int, @ColorRes val tint: Int) {
     INFO(R.color.home_icon_tint, R.color.home_icon_container_background),
-    ALERT(R.color.account_danger_action, R.color.home_card_background),
+    ALERT(R.color.account_danger_action, R.color.card_tone_alert_tint),
     SUCCESS(R.color.selection_sheet_secondary_icon_tint, R.color.selection_sheet_secondary_icon_bg),
-    WARNING(R.color.snackbar_warning, R.color.home_card_background),
+    WARNING(R.color.card_tone_warning_accent, R.color.card_tone_warning_tint),
     NEUTRAL(R.color.home_card_chevron_tint, R.color.home_surface_background),
 }
 
@@ -275,68 +275,240 @@ object VhfCards {
         return row
     }
 
+    /** One test result on a specimen card. */
+    data class SpecimenResult(
+        val name: String,
+        val value: String,
+        /** "Final" or "Preliminary". */
+        val stage: String,
+        val isFinal: Boolean,
+        val date: String?,
+        /** ALERT positive, SUCCESS negative, NEUTRAL neither. */
+        val tone: CardTone,
+    )
+
     /**
-     * A specimen collected for the case: type with its result pill, then the specimen ID (tube
-     * label), collection date and any notes.
+     * A specimen collected for the case: a header (type, specimen ID and result pill), then
+     * sections for its details, its test results (each with a Final / Preliminary chip) and the
+     * collection notes. Empty sections are left out.
      */
     fun specimen(
         parent: ViewGroup,
         type: String,
-        lines: List<String>,
+        specimenId: String?,
         status: String,
         tone: CardTone,
+        details: List<Pair<String, String>>,
+        results: List<SpecimenResult>,
+        /** Shown in the results section when there are no results (e.g. "Awaiting results"). */
+        noResults: String,
+        notes: List<Pair<String, String>>,
+        /** Reason the lab rejected the specimen, shown as a warning; null when not rejected. */
+        rejection: String? = null,
     ): View {
         val context = parent.context
         val density = context.resources.displayMetrics.density
-        val accent = ContextCompat.getColor(context, tone.accent)
+        fun dp(v: Int) = (v * density).toInt()
+        fun color(@ColorRes id: Int) = ContextCompat.getColor(context, id)
+        val accent = color(tone.accent)
         val card = MaterialCardView(context).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins((4 * density).toInt(), (4 * density).toInt(), (4 * density).toInt(), (4 * density).toInt()) }
-            setRadius(12 * density)
+            ).apply { setMargins(dp(4), dp(6), dp(4), dp(6)) }
+            setRadius(14 * density)
             cardElevation = 0f
-            strokeWidth = (1 * density).toInt()
-            setStrokeColor(ContextCompat.getColor(context, R.color.home_card_stroke))
-            setCardBackgroundColor(ContextCompat.getColor(context, R.color.home_card_background))
+            strokeWidth = dp(1)
+            setStrokeColor(color(R.color.home_card_stroke))
+            setCardBackgroundColor(color(R.color.home_card_background))
         }
-        val body = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            val pad = (14 * density).toInt()
-            setPadding(pad, pad, pad, pad)
-        }
+        val column = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+
+        // Header: a tinted band with the type, the specimen ID and the result pill.
         val header = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(14), dp(14), dp(14))
+            setBackgroundColor(color(tone.tint))
         }
-        header.addView(TextView(context).apply {
-            text = type
-            textSize = 15f
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(ContextCompat.getColor(context, R.color.home_card_title))
+        val titles = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        })
-        header.addView(TextView(context).apply {
-            text = status
-            textSize = 12f
+        }
+        titles.addView(TextView(context).apply {
+            text = type
+            textSize = 17f
             setTypeface(typeface, Typeface.BOLD)
-            setBackgroundResource(R.drawable.bg_vhf_pill)
-            backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, tone.tint))
-            setTextColor(accent)
-            setPadding((10 * density).toInt(), (3 * density).toInt(), (10 * density).toInt(), (3 * density).toInt())
+            setTextColor(color(R.color.home_card_title))
         })
-        body.addView(header)
-        lines.filter { it.isNotBlank() }.forEach { line ->
-            body.addView(TextView(context).apply {
-                text = line
-                textSize = 13f
-                setTextColor(ContextCompat.getColor(context, R.color.home_card_subtitle))
-                setPadding(0, (4 * density).toInt(), 0, 0)
+        specimenId?.let { id ->
+            titles.addView(TextView(context).apply {
+                text = "Specimen ID  $id"
+                textSize = 12f
+                letterSpacing = 0.04f
+                setTextColor(color(R.color.home_card_subtitle))
+                setPadding(0, dp(2), 0, 0)
             })
         }
-        card.addView(body)
+        header.addView(titles)
+        header.addView(pill(context, status, accent, color(R.color.home_card_background), filled = true))
+        column.addView(header)
+
+        val body = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(4), dp(16), dp(14))
+        }
+
+        if (details.isNotEmpty()) {
+            body.addView(overline(context, "Details"))
+            details.forEach { (label, value) -> body.addView(keyValue(context, label, value)) }
+        }
+
+        body.addView(overline(context, "Results"))
+        if (rejection != null) {
+            body.addView(TextView(context).apply {
+                text = "Rejected by the lab: $rejection"
+                textSize = 13f
+                setTextColor(color(CardTone.WARNING.accent))
+                setBackgroundResource(R.drawable.bg_vhf_pill)
+                backgroundTintList = ColorStateList.valueOf(color(CardTone.WARNING.tint))
+                setPadding(dp(10), dp(8), dp(10), dp(8))
+            })
+        }
+        if (results.isEmpty()) {
+            if (rejection == null) {
+                body.addView(TextView(context).apply {
+                    text = noResults
+                    textSize = 13f
+                    setTypeface(typeface, Typeface.ITALIC)
+                    setTextColor(color(R.color.home_card_subtitle))
+                    setPadding(0, dp(4), 0, dp(4))
+                })
+            }
+        } else {
+            results.forEachIndexed { index, result ->
+                if (index > 0) body.addView(divider(context))
+                body.addView(resultRow(context, result))
+            }
+        }
+
+        if (notes.isNotEmpty()) {
+            body.addView(overline(context, "Collection"))
+            notes.forEach { (label, value) -> body.addView(keyValue(context, label, value)) }
+        }
+        column.addView(body)
+        card.addView(column)
         card.contentDescription = "$type, $status"
         return card
     }
+
+    private fun resultRow(context: android.content.Context, result: SpecimenResult): View {
+        val density = context.resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+        fun color(@ColorRes id: Int) = ContextCompat.getColor(context, id)
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(8), 0, dp(8))
+        }
+        val texts = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        texts.addView(TextView(context).apply {
+            text = result.name
+            textSize = 12f
+            setTextColor(color(R.color.home_card_subtitle))
+        })
+        texts.addView(TextView(context).apply {
+            text = result.value
+            textSize = 15f
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(color(if (result.tone == CardTone.NEUTRAL) R.color.home_card_title else result.tone.accent))
+            setPadding(0, dp(1), 0, 0)
+        })
+        result.date?.let { date ->
+            texts.addView(TextView(context).apply {
+                text = date
+                textSize = 12f
+                setTextColor(color(R.color.home_card_subtitle))
+                setPadding(0, dp(1), 0, 0)
+            })
+        }
+        row.addView(texts)
+        val stageTone = if (result.isFinal) CardTone.INFO else CardTone.NEUTRAL
+        row.addView(
+            pill(context, result.stage, color(stageTone.accent), color(stageTone.tint), filled = false).apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.marginStart = dp(8)
+            }
+        )
+        return row
+    }
+
+    /** A small rounded label: [filled] puts [textColor] on [background]; otherwise tinted. */
+    private fun pill(
+        context: android.content.Context,
+        label: String,
+        textColor: Int,
+        background: Int,
+        filled: Boolean,
+    ): TextView {
+        val density = context.resources.displayMetrics.density
+        return TextView(context).apply {
+            text = label
+            textSize = 12f
+            setTypeface(typeface, Typeface.BOLD)
+            setBackgroundResource(R.drawable.bg_vhf_pill)
+            backgroundTintList = ColorStateList.valueOf(if (filled) textColor else background)
+            setTextColor(if (filled) background else textColor)
+            setPadding((10 * density).toInt(), (4 * density).toInt(), (10 * density).toInt(), (4 * density).toInt())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+    }
+
+    /** A small upper-case section label inside a card. */
+    private fun overline(context: android.content.Context, label: String): TextView {
+        val density = context.resources.displayMetrics.density
+        return TextView(context).apply {
+            text = label.uppercase()
+            textSize = 11f
+            letterSpacing = 0.08f
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(ContextCompat.getColor(context, R.color.home_icon_tint))
+            setPadding(0, (14 * density).toInt(), 0, (4 * density).toInt())
+        }
+    }
+
+    /** Label on the left, value on the right. */
+    private fun keyValue(context: android.content.Context, label: String, value: String): View {
+        val density = context.resources.displayMetrics.density
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, (5 * density).toInt(), 0, (5 * density).toInt())
+        }
+        row.addView(TextView(context).apply {
+            text = label
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(context, R.color.home_card_subtitle))
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.45f)
+        })
+        row.addView(TextView(context).apply {
+            text = value
+            textSize = 13f
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(ContextCompat.getColor(context, R.color.home_card_title))
+            gravity = Gravity.END
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.55f)
+        })
+        return row
+    }
+
+    private fun divider(context: android.content.Context): View =
+        View(context).apply {
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1)
+            setBackgroundColor(ContextCompat.getColor(context, R.color.card_divider))
+        }
 
     /**
      * A saved form record that folds open: [title] and [subtitle] with a chevron; tapped, it shows

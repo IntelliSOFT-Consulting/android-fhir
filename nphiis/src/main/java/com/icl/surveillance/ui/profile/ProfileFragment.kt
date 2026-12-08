@@ -203,14 +203,14 @@ class ProfileFragment : Fragment() {
         menuHost.addMenuProvider(
             object : MenuProvider {
                 override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-                    // Settings (reset sync, bulk upload) is for administrators only.
-                    if (isAdministrator()) menuInflater.inflate(R.menu.menu_profile, menu)
+                    // Settings (reset sync, bulk upload, debug tools) is for administrators on debug builds only.
+                    if (canOpenSettings()) menuInflater.inflate(R.menu.menu_profile, menu)
                 }
 
                 override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
                     return when (menuItem.itemId) {
                         R.id.action_profile_settings -> {
-                            if (isAdministrator()) ProfileSettingsBottomSheet.show(childFragmentManager)
+                            if (canOpenSettings()) ProfileSettingsBottomSheet.show(childFragmentManager)
                             true
                         }
 
@@ -222,6 +222,9 @@ class ProfileFragment : Fragment() {
             Lifecycle.State.RESUMED
         )
     }
+
+    /** Settings is hidden and unreachable in release builds. */
+    private fun canOpenSettings(): Boolean = BuildConfig.DEBUG && isAdministrator()
 
     private fun isAdministrator(): Boolean {
         val formatter = FormatterClass()
@@ -237,6 +240,7 @@ class ProfileFragment : Fragment() {
             ProfileSettingsBottomSheet.RESULT_KEY,
             viewLifecycleOwner
         ) { _, bundle ->
+            if (!BuildConfig.DEBUG) return@setFragmentResultListener
             when (bundle.getInt(ProfileSettingsBottomSheet.RESULT_ACTION)) {
                 ProfileSettingsBottomSheet.ACTION_RESET_RESOURCE_SYNC -> {
                     resetResourceSyncInBackground()

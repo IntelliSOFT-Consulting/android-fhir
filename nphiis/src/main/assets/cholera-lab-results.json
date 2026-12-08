@@ -1,0 +1,815 @@
+{
+  "resourceType": "Questionnaire",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/4.0/StructureDefinition/Questionnaire"
+    ]
+  },
+  "title": "Cholera Lab Information",
+  "status": "draft",
+  "item": [
+    {
+      "linkId": "laboratory_information_cholera",
+      "code": [
+        {
+          "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+          "code": "laboratory_information_cholera",
+          "display": "Laboratory Information (Cholera)"
+        }
+      ],
+      "text": "Culture & Serotyping",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "cholera_culture_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "cholera_culture_result",
+              "display": "laboratory_information_cholera"
+            }
+          ],
+          "text": "Culture result",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "v-cholerae-isolated",
+                "display": "V. cholerae isolated"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "not-isolated",
+                "display": "Not isolated"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "contaminated",
+                "display": "Contaminated"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "pending",
+                "display": "Pending"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "cholera_serogroup",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "cholera_serogroup",
+              "display": "laboratory_information_cholera"
+            }
+          ],
+          "text": "Serogroup",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "o1",
+                "display": "O1"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "o139",
+                "display": "O139"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "non-o1-non-o139",
+                "display": "Non-O1/non-O139"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "cholera_culture_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "v-cholerae-isolated",
+                "display": "V. cholerae isolated"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "cholera_serotype",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "cholera_serotype",
+              "display": "laboratory_information_cholera"
+            }
+          ],
+          "text": "Serotype",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "ogawa",
+                "display": "Ogawa"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "inaba",
+                "display": "Inaba"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "hikojima",
+                "display": "Hikojima"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "drop-down",
+                    "display": "Drop down"
+                  }
+                ]
+              }
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "cholera_serogroup",
+              "operator": "=",
+              "answerCoding": {
+                "code": "o1",
+                "display": "O1"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "cholera_ast_done",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "cholera_ast_done",
+              "display": "laboratory_information_cholera"
+            }
+          ],
+          "text": "Antimicrobial susceptibility tested?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ]
+        },
+        {
+          "linkId": "cholera_ast_results",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "cholera_ast_results",
+              "display": "laboratory_information_cholera"
+            }
+          ],
+          "text": "Antimicrobial susceptibility results",
+          "type": "text",
+          "enableWhen": [
+            {
+              "question": "cholera_ast_done",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "laboratory",
+      "code": [
+        {
+          "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ],
+      "text": "Laboratory Results",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "preliminary_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "preliminary_result",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Preliminary Result",
+          "type": "display"
+        },
+        {
+          "linkId": "preliminary_tests_done",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "preliminary_tests_done",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Preliminary tests done?",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "no",
+                "display": "No"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "required": true
+        },
+        {
+          "linkId": "date_of_preliminary_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "date_of_preliminary_result",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Date of preliminary result",
+          "type": "date",
+          "extension": [
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Cannot be a date in the future"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "yyyy-mm-dd"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDate": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/cqf-calculatedValue",
+                    "valueExpression": {
+                      "language": "text/fhirpath",
+                      "expression": "today()"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-constraint",
+              "extension": [
+                {
+                  "url": "key",
+                  "valueId": "date_of_preliminary_result-not-before-date_of_collection"
+                },
+                {
+                  "url": "requirements",
+                  "valueString": "Date of preliminary result cannot be before the date of collection"
+                },
+                {
+                  "url": "severity",
+                  "valueCode": "error"
+                },
+                {
+                  "url": "expression",
+                  "valueString": "%resource.descendants().where(linkId='date_of_collection').answer.value.empty() or %context.answer.value >= %resource.descendants().where(linkId='date_of_collection').answer.value"
+                },
+                {
+                  "url": "human",
+                  "valueString": "Date of preliminary result cannot be before the date of collection"
+                },
+                {
+                  "url": "location",
+                  "valueString": "date_of_collection"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "preliminary_tests_done",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "preliminary_laboratory_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "preliminary_laboratory_result",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Preliminary Result",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "positive",
+                "display": "Positive"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "negative",
+                "display": "Negative"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "indeterminate",
+                "display": "Indeterminate"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+              "valueCode": "horizontal"
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "preliminary_tests_done",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "preliminary_laboratory_result_narration",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "preliminary_laboratory_result_narration",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Narration (Preliminary)",
+          "type": "text",
+          "enableWhen": [
+            {
+              "question": "preliminary_tests_done",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "preliminary_laboratory_facility",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "preliminary_laboratory_facility",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Preliminary laboratory facility",
+          "type": "string",
+          "enableWhen": [
+            {
+              "question": "preliminary_tests_done",
+              "operator": "=",
+              "answerCoding": {
+                "code": "yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "final_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "final_result",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Final Result",
+          "type": "display"
+        },
+        {
+          "linkId": "final_laboratory_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "final_laboratory_result",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Final Result",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "positive",
+                "display": "Positive"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "negative",
+                "display": "Negative"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "indeterminate",
+                "display": "Indeterminate"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "pending",
+                "display": "Pending"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "linkId": "date_of_final_laboratory_result",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "date_of_final_laboratory_result",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Date of final result",
+          "type": "date",
+          "extension": [
+            {
+              "url": "http://ehelse.no/fhir/StructureDefinition/validationtext",
+              "valueString": "Cannot be a date in the future"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+              "valueString": "yyyy-mm-dd"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDate": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/cqf-calculatedValue",
+                    "valueExpression": {
+                      "language": "text/fhirpath",
+                      "expression": "today()"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-constraint",
+              "extension": [
+                {
+                  "url": "key",
+                  "valueId": "date_of_final_laboratory_result-not-before-date_of_collection"
+                },
+                {
+                  "url": "requirements",
+                  "valueString": "Date of final result cannot be before the date of collection"
+                },
+                {
+                  "url": "severity",
+                  "valueCode": "error"
+                },
+                {
+                  "url": "expression",
+                  "valueString": "%resource.descendants().where(linkId='date_of_collection').answer.value.empty() or %context.answer.value >= %resource.descendants().where(linkId='date_of_collection').answer.value"
+                },
+                {
+                  "url": "human",
+                  "valueString": "Date of final result cannot be before the date of collection"
+                },
+                {
+                  "url": "location",
+                  "valueString": "date_of_collection"
+                }
+              ]
+            }
+          ],
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "positive",
+                "display": "Positive"
+              }
+            },
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "negative",
+                "display": "Negative"
+              }
+            },
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "indeterminate",
+                "display": "Indeterminate"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "final_laboratory_result_narration",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "final_laboratory_result_narration",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Narration (Final)",
+          "type": "text",
+          "enableWhen": [
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "positive",
+                "display": "Positive"
+              }
+            },
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "negative",
+                "display": "Negative"
+              }
+            },
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "indeterminate",
+                "display": "Indeterminate"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "final_laboratory_facility",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "final_laboratory_facility",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Final laboratory facility",
+          "type": "string",
+          "enableWhen": [
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "positive",
+                "display": "Positive"
+              }
+            },
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "negative",
+                "display": "Negative"
+              }
+            },
+            {
+              "question": "final_laboratory_result",
+              "operator": "=",
+              "answerCoding": {
+                "code": "indeterminate",
+                "display": "Indeterminate"
+              }
+            }
+          ],
+          "enableBehavior": "any"
+        },
+        {
+          "linkId": "final_classification",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "final_classification",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Final Classification",
+          "type": "choice",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "suspected",
+                "display": "Suspected"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "confirmed",
+                "display": "Confirmed"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "epidemiologically-linked",
+                "display": "Epidemiologically linked"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "discarded",
+                "display": "Discarded"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "radio-button",
+                    "display": "Radio Button"
+                  }
+                ]
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "linkId": "automatically_updated",
+          "code": [
+            {
+              "system": "http://nphiis.health.go.ke/fhir/CodeSystem/cholera-outbreak-dictionary",
+              "code": "automatically_updated",
+              "display": "laboratory"
+            }
+          ],
+          "text": "Automatic Updated",
+          "type": "string",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

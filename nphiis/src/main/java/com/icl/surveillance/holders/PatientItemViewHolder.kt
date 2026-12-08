@@ -59,7 +59,8 @@ class PatientItemViewHolder(binding: PatientListItemViewBinding) :
         context: Context
     ) {
         this.nameView.text = patientItem.name
-        this.epid.text = patientItem.epid
+        // Until the server adds the case number the device holds only the prefix ("...-CHL-").
+        this.epid.text = patientItem.epid.takeUnless { it.trim().endsWith("-") } ?: "Pending sync"
         this.county.text = patientItem.county
         this.subCounty.text = patientItem.subCounty
         this.dateReported.text = patientItem.caseOnsetDate
@@ -128,6 +129,35 @@ class PatientItemViewHolder(binding: PatientListItemViewBinding) :
                             "Suspected case"
                         }
                     this.labResults.text = patientItem.labResults
+                }
+
+                // Mpox cases: the type of case on the date line (contacts are listed by date of contact).
+                "mpox-case-investigation" -> {
+                    this.tvDateLabel.text =
+                        if (com.icl.surveillance.fhir.forms.MpoxCases.isContact(patientItem.caseType)) "Date of Contact"
+                        else "Date of Onset"
+                    this.tvLabLabel.text = "Lab Result"
+                    this.tvFinalClassificationLabel.text = "Final Classification"
+                }
+
+                // Cholera cases: lab result from the form's laboratory sections, and the final
+                // classification (the type of case until the laboratory classifies it).
+                "cholera-case-investigation" -> {
+                    this.tvDateLabel.text = "Date of Onset"
+                    this.tvLabLabel.text = "Lab Result"
+                    this.labResults.text = patientItem.labResults
+                    this.tvFinalClassificationLabel.text = "Final Classification"
+                }
+
+                // Mpox preparedness: the county's readiness score and whether it has a confirmed case.
+                "mpox-preparedness-assessment" -> {
+                    this.tvPatientNameLabel.text = "Assessment"
+                    this.tvEpidLabel.text = "County"
+                    this.epid.text = patientItem.county.trim()
+                    this.tvDateLabel.text = "Date of Entry"
+                    this.tvLabLabel.text = "Readiness Score"
+                    this.labResults.text = patientItem.labResults
+                    this.tvFinalClassificationLabel.text = "Confirmed Case in County"
                 }
 
                 // FVD alerts: when notified, what was reported and the verification conclusion.

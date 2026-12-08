@@ -1057,6 +1057,69 @@ class AddClientViewModel(application: Application, private val state: SavedState
                     )
                 }
 
+                CaseSlugs.MPOX_CASE -> {
+                    PatientMapper.applyName(
+                        patient,
+                        first = answers.answerOf(FormFields.Person.FIRST_NAME), // "Given names"
+                        middle = null,
+                        surname = answers.answerOf(FormFields.Person.SURNAME),
+                        order = PatientMapper.NameOrder.SURNAME_AS_FAMILY
+                    )
+                    PatientMapper.applySex(patient, answers.answerOf(FormFields.Person.SEX))
+                    PatientMapper.applyBirthDate(patient, answers.answerOf(FormFields.Person.DATE_OF_BIRTH))
+                    answers.answerOf(FormFields.MpoxCase.PHONE)
+                        ?.let { patient.addTelecom(PatientMapper.mobile(it)) }
+                    answers.answerOf(FormFields.MpoxCase.NATIONAL_ID)?.let { idNumber ->
+                        patient.addIdentifier().apply {
+                            system = "national-id"
+                            value = idNumber
+                        }
+                    }
+                    PatientMapper.applyContact(
+                        patient,
+                        fullName = answers.answerOf(FormFields.MpoxCase.NEXT_OF_KIN),
+                        phone = answers.answerOf(FormFields.MpoxCase.NEXT_OF_KIN_PHONE),
+                    )
+                    // A case living outside Kenya has no county: the user's area is used.
+                    val (county, subCounty) = applyResidence(patient, answers, context)
+                    saveEpid(EpidNumber.kenyan(county, subCounty, EpidNumber.MPOX_CASE))
+
+                    // Laboratory (specimen collection): a standard Specimen, as for VHF cases. Its
+                    // results come from the laboratory as reports on it (Laboratory tab).
+                    com.icl.surveillance.fhir.forms.MpoxCases.sampleFromCaseForm(answers)?.let { sample ->
+                        saveSpecimen(sample.sourceLinkId, sample.collected, sample.type, sample.notes, sent = sample.sent)
+                    }
+                }
+
+                CaseSlugs.CHOLERA_CASE -> {
+                    // The dictionary's own questions: family name, given names, sex, date of birth.
+                    com.icl.surveillance.fhir.forms.CholeraCases.applyPatient(patient, answers)
+                    com.icl.surveillance.fhir.forms.CholeraCases.applyContacts(patient, answers)
+                    // A case living outside Kenya has no county: the user's area is used.
+                    val (county, subCounty) = applyResidence(patient, answers, context)
+                    saveEpid(EpidNumber.kenyan(county, subCounty, EpidNumber.CHOLERA_CASE))
+
+                    // Specimen Collection page: a standard Specimen, as for VHF cases, tracked on
+                    // its own (Specimens tab); the RDT result goes on it as a preliminary report.
+                    com.icl.surveillance.fhir.forms.CholeraCases.sampleFromCaseForm(answers)?.let { sample ->
+                        saveSpecimen(sample.sourceLinkId, sample.collected, sample.type, sample.notes, sent = sample.sent)
+                        runCatching {
+                            com.icl.surveillance.fhir.forms.CholeraLabReports.sync(
+                                fhirEngine, patientId, encounterId, cifAnswers = answers,
+                            )
+                        }.onFailure { Timber.tag("SPECIMEN").e(it, "Could not link the cholera RDT result") }
+                    }
+                }
+
+                CaseSlugs.MPOX_PREPAREDNESS -> {
+                    // A county's assessment: no person. The record is named "<county> Mpox Preparedness"
+                    // and its address is the county only, so it is listed for that county.
+                    val county = resolveLocationEntry(answers, isCounty = true, context = context)?.answer.orEmpty()
+                    patient.nameFirstRep.family = "Mpox Preparedness"
+                    patient.nameFirstRep.given = mutableListOf(org.hl7.fhir.r4.model.StringType(county.ifBlank { "County" }))
+                    PatientMapper.applyResidence(patient, county, "")
+                }
+
                 CaseSlugs.EVD_SNAPSHOT -> {
                     // An aggregate report: no person. The record is named after the report.
                     startSummaryMeasure("EVD Daily Snapshot")

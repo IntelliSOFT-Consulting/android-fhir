@@ -97,6 +97,13 @@ class AddCaseActivity : AppCompatActivity() {
                     SaveCaseConfig(SaveCaseType.LAB, "AFP Final Lab Information"),
             "afp-contact-tracing.json" to
                     SaveCaseConfig(SaveCaseType.CONTACT)
+        ) + mapOf(
+            FormFields.MpoxCase.FOLLOW_UP_FORM to
+                    SaveCaseConfig(SaveCaseType.LAB, FormFields.MpoxCase.FOLLOW_UP_TITLE),
+            FormFields.CholeraCase.LAB_FORM to
+                    SaveCaseConfig(SaveCaseType.LAB, FormFields.CholeraCase.LAB_TITLE),
+            FormFields.CholeraCase.OUTCOME_FORM to
+                    SaveCaseConfig(SaveCaseType.LAB, FormFields.CholeraCase.OUTCOME_TITLE),
         ) + FormFields.Epesm.TITLES.mapValues { (_, title) -> SaveCaseConfig(SaveCaseType.LAB, title) }
     }
 
@@ -553,6 +560,7 @@ class AddCaseActivity : AppCompatActivity() {
             "afp-case-stool-lab-results.json",
             "afp-itd-lab.json",
             "afp-final-lab-results.json",
+            FormFields.CholeraCase.LAB_FORM,
             "vl-case-lab-information.json" -> true
 
             else -> false

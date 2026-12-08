@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.icl.surveillance.BuildConfig
 import com.icl.surveillance.R
 
 class ProfileSettingsBottomSheet : BottomSheetDialogFragment() {
@@ -76,7 +77,9 @@ class ProfileSettingsBottomSheet : BottomSheetDialogFragment() {
         const val ACTION_SIMULATE_VHF_WORKFLOW = 4
         const val ACTION_PROCESS_FLAGGED_VHF = 5
 
+        /** Settings is a debug-build tool: this does nothing in release builds. */
         fun show(fragmentManager: FragmentManager) {
+            if (!BuildConfig.DEBUG) return
             ProfileSettingsBottomSheet().show(
                 fragmentManager,
                 ProfileSettingsBottomSheet::class.simpleName

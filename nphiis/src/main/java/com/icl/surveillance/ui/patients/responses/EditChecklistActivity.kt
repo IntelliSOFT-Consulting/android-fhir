@@ -63,6 +63,12 @@ class EditChecklistActivity : AppCompatActivity() {
             "alert-rumor-log.json", "alert-rumor-log-backup.json" -> "Edit Alert"
             "fvd-alert-notification.json" -> "Edit Alert Notification"
             "eoc-watch-log.json" -> "Update Call"
+            FormFields.MpoxCase.FORM -> FormFields.MpoxCase.TITLE
+            FormFields.CholeraCase.FORM -> FormFields.CholeraCase.TITLE
+            FormFields.CholeraCase.LAB_FORM -> "Edit Cholera Lab Information"
+            FormFields.CholeraCase.OUTCOME_FORM -> "Edit Cholera Case Outcome"
+            FormFields.MpoxCase.FOLLOW_UP_FORM -> "Edit Contact Follow Up"
+            FormFields.MpoxPreparedness.FORM -> FormFields.MpoxPreparedness.TITLE
             "evd-daily-snapshot.json" -> "Edit EVD Daily Snapshot"
             "vhf-contact-monitoring.json" -> "Edit Contact Monitoring"
             "rumor-tracking-case.json" -> "Edit Rumor Report"

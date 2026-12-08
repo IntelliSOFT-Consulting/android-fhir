@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Card tones (CardTone): light tints so alert / warning tiles and pills read like the others. -->
+    <color name="card_tone_alert_tint">#FDECEC</color>
+    <color name="card_tone_warning_tint">#FFF4E0</color>
+    <color name="card_tone_warning_accent">#B26A00</color>
+    <color name="card_divider">#E6EDF5</color>
+</resources>

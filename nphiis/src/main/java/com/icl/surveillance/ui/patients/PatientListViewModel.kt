@@ -1122,6 +1122,60 @@ class PatientListViewModel(
                                 )
                             }
 
+                            CaseSlugs.MPOX_CASE -> {
+                                // As for VHF: the lab result and final classification come from the
+                                // case's specimens (the laboratory's reports on them).
+                                val caseType = obs.latestValueOf(FormFields.MpoxCase.CASE_TYPE)
+                                val specimens = if (batches != null) batches.specimenSummary(data.resourceId, logicalId)
+                                    else runCatching { VhfSpecimens.summaryForCase(fhirEngine, data.resourceId, logicalId) }.getOrNull()
+                                data = data.copy(
+                                    caseType = caseType,
+                                    labResults = specimens?.labResults ?: "No specimen",
+                                    status = com.icl.surveillance.fhir.forms.MpoxCases.classification(
+                                        specimens?.classification, caseType,
+                                    ),
+                                )
+                            }
+
+                            CaseSlugs.CHOLERA_CASE -> {
+                                // Results and classification come from the latest lab form (a child
+                                // record); before it, the RDT result recorded in the CIF.
+                                val caseType = obs.latestValueOf(FormFields.CholeraCase.CASE_TYPE)
+                                val lab = childEncounter
+                                    .filter { it.reasonCode == FormFields.CholeraCase.LAB_TITLE }
+                                    .maxByOrNull { it.lastUpdated }
+                                    ?.let { labEncounter ->
+                                        fhirEngine.search<Observation> {
+                                            filter(Observation.ENCOUNTER, { value = "Encounter/${labEncounter.id}" })
+                                        }
+                                    }.orEmpty()
+                                // With a specimen, its result as for VHF (the RDT and lab results are
+                                // reports on it, and the lab can reject it).
+                                val specimens = if (batches != null) batches.specimenSummary(data.resourceId, logicalId)
+                                    else runCatching { VhfSpecimens.summaryForCase(fhirEngine, data.resourceId, logicalId) }.getOrNull()
+                                data = data.copy(
+                                    caseType = caseType,
+                                    labResults = specimens?.labResults ?: com.icl.surveillance.fhir.forms.CholeraCases.labResult(
+                                        lab.latestValueOf(FormFields.CholeraCase.FINAL_RESULT),
+                                        lab.latestValueOf(FormFields.CholeraCase.PRELIMINARY_RESULT),
+                                        obs.latestValueOf(FormFields.CholeraCase.RDT_RESULT),
+                                    ),
+                                    status = com.icl.surveillance.fhir.forms.CholeraCases.classification(
+                                        lab.latestValueOf(FormFields.CholeraCase.FINAL_CLASSIFICATION), caseType,
+                                    ),
+                                )
+                            }
+
+                            CaseSlugs.MPOX_PREPAREDNESS -> {
+                                // The row shows the county's readiness score and whether it has a confirmed case.
+                                val answers = com.icl.surveillance.fhir.forms.MpoxPreparedness.SCORED_CODES
+                                    .associateWith { code -> obs.latestValueOf(code) }
+                                data = data.copy(
+                                    labResults = com.icl.surveillance.fhir.forms.MpoxPreparedness.label(answers),
+                                    status = obs.latestValueOf(FormFields.MpoxPreparedness.CONFIRMED_CASE),
+                                )
+                            }
+
                             CaseSlugs.FVD_ALERT -> {
                                 // The row shows the nature of the alert and the verification conclusion.
                                 data = data.copy(
@@ -1208,6 +1262,11 @@ class PatientListViewModel(
                                     CaseSlugs.ALERT_LOG -> obs.valueOf(FormFields.AlertLog.DATE).take(10)
                                     CaseSlugs.FVD_ALERT -> obs.valueOf(FormFields.FvdAlert.NOTIFICATION_DATE).take(10)
                                     CaseSlugs.WATCH_LOG -> obs.valueOf(FormFields.WatchLog.DATE).take(10)
+                                    // Assessments list by their date of entry; contacts by the date of contact.
+                                    CaseSlugs.MPOX_PREPAREDNESS -> obs.valueOf(FormFields.MpoxPreparedness.DATE).take(10)
+                                    CaseSlugs.MPOX_CASE -> obs.valueOf(FormFields.MpoxCase.CONTACT_DATE, FormFields.MpoxCase.INVESTIGATION_DATE).take(10)
+                                    // Cholera: the dictionary's date of onset, else the date of investigation.
+                                    CaseSlugs.CHOLERA_CASE -> obs.valueOf(FormFields.CholeraCase.ONSET_DATE, FormFields.CholeraCase.INVESTIGATION_DATE).take(10)
                                     // Snapshots list by their reporting date.
                                     CaseSlugs.EVD_SNAPSHOT -> obs.valueOf(FormFields.EvdSnapshot.REPORTING_DATE).take(10)
                                     else -> onset
@@ -1992,7 +2051,17 @@ class PatientListViewModel(
             FormFields.AlertLog.CLASSIFICATION,
             FormFields.Vhf.CASE_TYPE, // VHF: Suspected Cases vs Contact List
             FormFields.Vhf.CONTACT_DATE, // Contact List: date of last contact
-        ) + FormFields.EvdSnapshot.LIST_CODES + FormFields.FvdAlert.LIST_CODES + FormFields.WatchLog.LIST_CODES + VhfContactTracker.CASE_ANSWER_CODES).distinct()
+        ) + FormFields.EvdSnapshot.LIST_CODES + FormFields.FvdAlert.LIST_CODES + FormFields.WatchLog.LIST_CODES + VhfContactTracker.CASE_ANSWER_CODES +
+            FormFields.MpoxCase.LIST_CODES + listOf(FormFields.MpoxCase.CONTACT_DATE, FormFields.MpoxCase.INVESTIGATION_DATE)).distinct()
+
+        /**
+         * The answers a module's list reads. The preparedness assessment scores 72 answers: they
+         * are read for its list only, so the other lists' queries stay as small as before.
+         */
+        private fun listAnswerCodes(nameQuery: String): List<String> =
+            if (nameQuery == CaseSlugs.MPOX_PREPAREDNESS) {
+                (LIST_ANSWER_CODES + com.icl.surveillance.fhir.forms.MpoxPreparedness.LIST_CODES).distinct()
+            } else LIST_ANSWER_CODES
         private const val PATIENT_LOAD_CHUNK = 200
         private const val RUMOR_PAGE_SIZE = 200
 
@@ -2472,7 +2541,7 @@ class PatientListViewModel(
             observations = if (encounterRefs.isEmpty()) emptyMap() else
                 fhirEngine.search<Observation> {
                     filter(Observation.ENCOUNTER, *references(encounterRefs))
-                    filter(Observation.CODE, *codes(LIST_ANSWER_CODES))
+                    filter(Observation.CODE, *codes(listAnswerCodes(nameQuery)))
                 }.groupBy { it.resource.encounter.referenceElement.idPart ?: "" }
 
             children = if (encounterRefs.isEmpty()) emptyMap() else
@@ -2498,7 +2567,17 @@ class PatientListViewModel(
                 }.groupBy { it.resource.subject.referenceElement.idPart ?: "" }
 
             if (nameQuery == CaseSlugs.VHF) loadVhf(patientIds)
+            // Mpox and Cholera cases: the batch's specimens (lab column), as for VHF.
+            if (nameQuery == CaseSlugs.MPOX_CASE || nameQuery == CaseSlugs.CHOLERA_CASE) {
+                specimens = runCatching { VhfSpecimens.loadBatch(fhirEngine, patientIds) }
+                    .onFailure { Timber.tag("CASE_LIST").w(it, "Could not load the batch's case specimens") }
+                    .getOrNull()
+            }
         }
+
+        /** Mpox and Cholera: lab result and classification of a case from the batch's specimens (null when none). */
+        fun specimenSummary(patientId: String, caseEncounterId: String): VhfSpecimens.Summary? =
+            specimens?.summaryForCase(patientId, caseEncounterId)
 
         /** VHF: the batch's specimens (lab column) and the follow ups of its contacts. */
         private suspend fun loadVhf(patientIds: List<String>) {

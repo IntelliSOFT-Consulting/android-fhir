@@ -1925,6 +1925,28 @@
                 "code": "urban",
                 "display": "Urban"
               }
+            },
+            {
+              "valueCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "vhf-residence-type-other",
+          "text": "Other type of residence (specify)",
+          "type": "string",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "vhf-residence-type",
+              "operator": "=",
+              "answerCoding": {
+                "code": "other",
+                "display": "Other (specify)"
+              }
             }
           ]
         },

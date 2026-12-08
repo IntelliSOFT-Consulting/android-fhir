@@ -31,8 +31,8 @@ class VhfSpecimensFragment : Fragment() {
     private var _binding: FragmentVlLabBinding? = null
     private val binding get() = _binding!!
     private val fhirEngine by lazy { FhirApplication.fhirEngine(requireContext()) }
-    /** e.g. "Thu, 15 Oct 2026". */
-    private val dateFormat = SimpleDateFormat("EEE, d MMM yyyy", Locale.getDefault())
+    /** e.g. "15 Oct 2026". */
+    private val dateFormat = SimpleDateFormat("d MMM yyyy", Locale.getDefault())
     private val showClassification get() = arguments?.getBoolean(ARG_SHOW_CLASSIFICATION, true) ?: true
 
     override fun onCreateView(
@@ -147,37 +147,63 @@ class VhfSpecimensFragment : Fragment() {
             VhfSpecimens.Result.REJECTED -> CardTone.WARNING
             VhfSpecimens.Result.PENDING -> CardTone.INFO
         }
+        val rejected = row.result == VhfSpecimens.Result.REJECTED
+        // Notes are "Label: value"; the facility's own specimen ID belongs with the details.
+        val notes = row.notes.map { note ->
+            val label = note.substringBefore(':', "").trim()
+            val value = note.substringAfter(':', note).trim()
+            (NOTE_LABELS[label] ?: label) to value
+        }
+        val (idNotes, otherNotes) = notes.partition { it.first == FACILITY_ID_LABEL }
+        val details = buildList {
+            addAll(idNotes)
+            row.collected?.let { add("Collected" to dateFormat.format(it)) }
+            row.sent?.let { add("Sent to lab" to dateFormat.format(it)) }
+            row.resultDate?.takeIf { !rejected }?.let { add("Last result" to dateFormat.format(it)) }
+        }
+        // Final results first, then the newest.
+        val results = row.tests
+            .sortedWith(compareByDescending<VhfSpecimens.TestResult> { it.isFinal }.thenByDescending { it.date?.time ?: 0L })
+            .map { test ->
+                VhfCards.SpecimenResult(
+                    name = test.name,
+                    value = test.value,
+                    stage = if (test.isFinal) "Final" else "Preliminary",
+                    isFinal = test.isFinal,
+                    date = test.date?.let { dateFormat.format(it) },
+                    tone = when (test.interpretation) {
+                        VhfSpecimens.Result.POSITIVE -> CardTone.ALERT
+                        VhfSpecimens.Result.NEGATIVE -> CardTone.SUCCESS
+                        else -> CardTone.NEUTRAL
+                    },
+                )
+            }
         return VhfCards.specimen(
             parent,
             type = row.type,
-            lines = buildList {
-                add("Specimen ID: ${row.specimenId ?: "Not assigned"}")
-                add("Collected: ${row.collected?.let { dateFormat.format(it) } ?: "Not recorded"}")
-                add("Sent to lab: ${row.sent?.let { dateFormat.format(it) } ?: "Not recorded"}")
-                add(
-                    "Results: " + when {
-                        row.result == VhfSpecimens.Result.REJECTED -> "Rejected by the lab"
-                        row.resultDate != null -> dateFormat.format(row.resultDate)
-                        row.tests.isEmpty() -> "Awaiting results"
-                        else -> "Date not recorded"
-                    }
-                )
-                // Each test (Observation in a DiagnosticReport for this specimen).
-                row.tests.forEach { test ->
-                    add("${test.name}: ${test.value}" + if (test.isFinal) "" else " (preliminary)")
-                }
-                if (row.result == VhfSpecimens.Result.REJECTED) {
-                    add("Reason for rejection: " + row.rejectionReasons.joinToString("; ").ifEmpty { "Not recorded" })
-                }
-                addAll(row.notes)
-            },
+            specimenId = row.specimenId,
             status = row.statusLabel,
             tone = rowTone,
+            details = details,
+            results = results,
+            noResults = "Awaiting results from the laboratory",
+            notes = otherNotes.map { (label, value) -> label.ifBlank { "Note" } to value },
+            rejection = if (rejected) row.rejectionReasons.joinToString("; ").ifEmpty { "reason not recorded" } else null,
         )
     }
 
     companion object {
         private const val ARG_SHOW_CLASSIFICATION = "showClassification"
+        private const val FACILITY_ID_LABEL = "Facility specimen ID"
+
+        /** Labels of the notes the app writes, as shown on the card. */
+        private val NOTE_LABELS = mapOf(
+            "Specimen ID on the form" to FACILITY_ID_LABEL,
+            "Tests requested" to "Tests requested",
+            "Transport medium" to "Transport medium",
+            "Transport" to "Transport",
+            "Tissue type" to "Tissue type",
+        )
 
         /** @param showClassification show the case classification derived from the specimens. */
         fun newInstance(showClassification: Boolean) = VhfSpecimensFragment().apply {
